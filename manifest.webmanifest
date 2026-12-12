@@ -1,0 +1,14 @@
+{
+  "name": "Cadastro Inteligente",
+  "short_name": "Cadastro",
+  "description": "Aponte obras, suspeitas no hidrômetro ou na ligação e uso diferente do imóvel (uso interno Sabesp).",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F2F5F6",
+  "theme_color": "#0093DD",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
