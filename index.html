@@ -25,13 +25,15 @@
   #tela{max-width:480px;margin:0 auto;min-height:100vh;background:var(--papel);display:flex;flex-direction:column;position:relative;
     --mod:#0072AD;--mod-bg:#E5F4FC;--mod-ink:#005B8E}
   #tela[data-mod=obra]{--mod:#C9720E;--mod-bg:#FBEEDC;--mod-ink:#8A4B06}
-  #tela[data-mod=fraude]{--mod:#B42318;--mod-bg:#FDECEA;--mod-ink:#8C1D13}
+  #tela[data-mod=fraude]{--mod:#9E1F63;--mod-bg:#FBE9F2;--mod-ink:#7A1349}
   #tela[data-mod=economias]{--mod:#0E7C66;--mod-bg:#E1F3EE;--mod-ink:#075445}
+  #tela[data-mod=fonte]{--mod:#5B3FA8;--mod-bg:#EEE9FA;--mod-ink:#3F2A80}
   header{background:var(--branco);color:var(--ink);padding:14px 20px 12px;border-bottom:4px solid var(--sabesp);display:flex;align-items:center;gap:14px}
   header h1{font:800 22px/1.1 var(--display);margin:0;letter-spacing:-.01em}
   header .sub{font-size:14px;color:var(--sutil);margin-top:2px}
   .hd-mod{display:inline-block;margin-top:5px;background:var(--mod-bg);color:var(--mod-ink);font:700 12.5px/1.2 var(--texto);border-radius:8px;padding:4px 9px;white-space:nowrap}
   #tela[data-mod] header .sub{display:none}
+  .faixa-demo{background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;text-align:center;padding:7px 12px}
   main{flex:1;padding:18px 20px 26px;display:flex;flex-direction:column;gap:16px}
   h2{font:700 22px/1.25 var(--display);margin:4px 0 0;letter-spacing:-.01em}
   h3.secao{font:700 17px/1.3 var(--texto);margin:2px 0 0}
@@ -39,18 +41,26 @@
   .ajuda{color:var(--sutil);font-size:15.5px;margin:0}
   .junto{white-space:nowrap}
   .passo{display:flex;align-items:center;gap:12px;margin:0}
-  .passo .rotulo{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--mod);text-transform:uppercase;white-space:nowrap}
+  .passo .rotulo{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--mod-ink);text-transform:uppercase;white-space:nowrap}
   .passo .trilha{flex:1;display:flex;gap:5px}
-  .passo .seg{height:5px;flex:1;border-radius:3px;background:#DCE1E4}
+  .passo .seg{height:5px;flex:1;border-radius:3px;background:#C3CBD0}
   .passo .seg.on{background:var(--mod)}
-  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px;border:0;border-radius:14px;background:var(--acento);color:#fff;font:700 19px var(--texto);cursor:pointer}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px;border:0;border-radius:14px;background:var(--acento);color:#fff;font:700 19px var(--texto);cursor:pointer;position:relative;overflow:hidden}
   .btn:active{filter:brightness(.92)}
-  .btn[disabled]{background:#AFBCC4;cursor:not-allowed}
+  .btn[disabled]{background:#5E7F95;cursor:wait}
+  .btn .barra{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.18);width:0;transition:width .2s}
+  .btn span{position:relative}
   .btn.fantasma{background:transparent;color:var(--muted);font-weight:600;padding:10px}
   .btn-gps{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border:1.5px solid var(--acento);border-radius:12px;background:var(--branco);color:var(--acento);font:600 17px var(--texto);cursor:pointer}
-  .btn-link{background:none;border:0;color:var(--acento);font:600 15px/1.4 var(--texto);text-decoration:underline;padding:4px 6px;cursor:pointer;align-self:center;text-align:center}
+  .btn-link{background:none;border:0;color:var(--acento);font:600 15px/1.4 var(--texto);text-decoration:underline;padding:10px 8px;min-height:48px;cursor:pointer;align-self:center;text-align:center}
+  .btn-mini{border:1.5px solid var(--acento);background:var(--branco);color:var(--acento);border-radius:10px;padding:10px 16px;min-height:48px;font:600 15px var(--texto);cursor:pointer}
+  .btn-mini.prim{background:var(--acento);color:#fff}
+  .cartao-aviso{display:flex;gap:11px;align-items:flex-start;background:var(--branco);border:1.5px solid var(--fio);border-radius:14px;padding:13px 14px;font-size:15px;color:var(--muted)}
+  .cartao-aviso b{display:block;color:var(--ink);font-size:16px}
+  .cartao-aviso .acoes{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+  .cartao-aviso.fila{border-color:#E5C877;background:#FFFBEF}
   .modulos{display:flex;flex-direction:column;gap:12px}
-  .modulo{display:grid;grid-template-columns:60px 1fr 16px;gap:14px;align-items:center;text-align:left;border:2px solid var(--fio);border-radius:18px;background:var(--branco);padding:15px 16px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(11,31,51,.05), 0 4px 12px rgba(11,31,51,.06)}
+  .modulo{display:grid;grid-template-columns:60px 1fr 16px;gap:14px;align-items:center;text-align:left;border:2px solid var(--fio);border-radius:18px;background:var(--branco);padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(11,31,51,.05), 0 4px 12px rgba(11,31,51,.06)}
   .modulo:active{transform:scale(.985);border-color:var(--c)}
   .modulo .icone{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--c-bg)}
   .modulo .icone svg{width:38px;height:38px}
@@ -58,19 +68,21 @@
   .modulo .d{display:block;font-size:14.5px;line-height:1.35;color:var(--sutil);margin-top:3px}
   .modulo .seta{color:var(--c);font-size:24px;font-weight:700;line-height:1}
   .fotos{display:flex;flex-direction:column;gap:12px}
-  .foto-linha{display:grid;grid-template-columns:104px 1fr;gap:13px;align-items:center}
+  .foto-linha{display:grid;grid-template-columns:104px 1fr;gap:13px;align-items:start}
+  .foto-caixa{position:relative}
   .bloco-frente{background:var(--branco);border:1.5px solid var(--fio);border-radius:16px;padding:13px 14px;display:flex;flex-direction:column;gap:11px;box-shadow:0 1px 2px rgba(11,31,51,.04)}
   .fotos-frente{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
   .fotos-frente .foto-slot{background:var(--papel)}
-  .foto-slot i{font-style:normal;font-size:11.5px;color:#8A97A0;font-weight:600;display:block;text-align:center}
-  .foto-slot{aspect-ratio:4/3;border:2px dashed #A6B3BA;border-radius:14px;background:var(--branco);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--sutil);font-size:13px;cursor:pointer;overflow:hidden;position:relative;text-align:center}
+  .foto-slot i{font-style:normal;font-size:12.5px;color:var(--sutil);font-weight:600;display:block;text-align:center}
+  .foto-slot{aspect-ratio:4/3;border:2px dashed #6B7880;border-radius:14px;background:var(--branco);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--sutil);font-size:13px;cursor:pointer;overflow:hidden;position:relative;text-align:center}
   .foto-slot.obrig{border-color:var(--mod)}
   .foto-slot .cam{font-size:26px}
   .foto-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .foto-slot .rm{position:absolute;top:4px;right:4px;background:rgba(11,31,51,.85);color:#fff;border:0;border-radius:50%;width:28px;height:28px;font-size:14px;cursor:pointer;z-index:2}
+  .foto-caixa .rm{position:absolute;top:3px;right:3px;background:rgba(11,31,51,.85);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:16px;cursor:pointer;z-index:2}
+  .foto-slot .proc{position:absolute;inset:0;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:var(--muted)}
   .foto-rotulo b{display:block;font-size:16px;line-height:1.3}
   .foto-rotulo span.t{color:var(--sutil);font-size:14px;line-height:1.35;display:block;margin-top:2px}
-  .pill{display:inline-block;font:700 11.5px/1.5 var(--texto);border-radius:6px;padding:0 7px;margin-left:6px;vertical-align:2px;background:#EDF0F2;color:var(--sutil);white-space:nowrap}
+  .pill{display:inline-block;font:700 12.5px/1.5 var(--texto);border-radius:6px;padding:0 7px;margin-left:6px;vertical-align:2px;background:#EDF0F2;color:var(--sutil);white-space:nowrap}
   .pill.obrig{background:var(--mod-bg);color:var(--mod-ink)}
   .pill.ideal{background:#E5F4FC;color:#005B8E}
   #visor{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
@@ -78,14 +90,14 @@
   #visor .dica{color:#fff;font-size:15px;text-align:center}
   #visor .fechar{background:#fff;color:var(--ink);border:0;border-radius:12px;padding:12px 26px;font:700 17px var(--texto)}
   .sec{display:flex;flex-direction:column;gap:10px}
-  .grade2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .opcao{position:relative;border:1.5px solid var(--fio);border-radius:12px;background:var(--branco);padding:13px 10px;font:600 15.5px/1.25 var(--texto);color:var(--ink);cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;min-height:52px;transition:border-color .12s, background .12s;box-shadow:0 1px 2px rgba(11,31,51,.04)}
+  .grade2{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
+  .opcao{position:relative;border:1.5px solid #A6B3BA;border-radius:12px;background:var(--branco);padding:13px 10px;font:600 15.5px/1.25 var(--texto);color:var(--ink);cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;min-height:52px;transition:border-color .12s, background .12s;box-shadow:0 1px 2px rgba(11,31,51,.04)}
   .opcao:active{transform:scale(.98)}
   .opcao.larga{grid-column:1/-1}
   .opcao.sel{border-color:var(--mod);background:var(--mod-bg);color:var(--mod-ink);border-width:2px;padding:12.5px 9.5px}
-  .opcao.sel::after,.cartao.sel::after{content:"✓";position:absolute;top:-8px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--mod);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(11,31,51,.25)}
-  .cartoes2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .cartao{position:relative;border:2px solid var(--fio);border-radius:16px;background:var(--branco);padding:14px 10px 12px;font:inherit;color:var(--ink);cursor:pointer;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;transition:border-color .12s, background .12s;box-shadow:0 1px 2px rgba(11,31,51,.05), 0 4px 12px rgba(11,31,51,.06)}
+  .opcao.sel::after,.cartao.sel::after{content:"✓" / "";position:absolute;top:-8px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--mod);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(11,31,51,.25)}
+  .cartoes2{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
+  .cartao{position:relative;border:2px solid #A6B3BA;border-radius:16px;background:var(--branco);padding:14px 10px 12px;font:inherit;color:var(--ink);cursor:pointer;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;transition:border-color .12s, background .12s;box-shadow:0 1px 2px rgba(11,31,51,.05), 0 4px 12px rgba(11,31,51,.06)}
   .cartao:active{transform:scale(.98)}
   .cartao .icone{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#EAF7FF,#CFEBFB);box-shadow:inset 0 0 0 1px rgba(11,31,51,.06)}
   .cartao .icone svg{width:32px;height:32px}
@@ -107,14 +119,22 @@
   input[type=text],input[type=tel],textarea{width:100%;padding:15px;font:inherit;font-size:17px;border:1.5px solid var(--fio);border-radius:12px;background:var(--branco);color:var(--ink)}
   input:focus,textarea:focus{outline:2px solid var(--acento);border-color:var(--acento)}
   textarea{resize:none}
+  input[aria-invalid=true]{border-color:var(--erro);border-width:2px}
+  .erro-campo{color:var(--erro);font-size:14.5px;font-weight:600;margin-top:5px;display:none}
+  .erro-campo.on{display:block}
+  .linha2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+  .btn-alt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #A6B3BA;border-radius:12px;background:var(--branco);color:var(--ink);font:600 15.5px/1.3 var(--texto);cursor:pointer;text-align:center}
+  .btn-alt[aria-pressed=true]{border:2px solid var(--mod);background:var(--mod-bg);color:var(--mod-ink)}
+  .cartao-aviso.erro{border-color:#E8A39B;background:#FDF1EF}
+  h2:focus{outline:none}
   .destino{display:flex;gap:12px;align-items:center;background:#E5F4FC;border:1px solid #BFE3F7;border-radius:12px;padding:13px 15px;font-size:15px;color:var(--ink)}
   .destino b{color:var(--acento)}
-  .destino.fora{background:#FFF4D6;border-color:#E5C877}
   .nota-lgpd{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--sutil);padding:2px 4px}
-  .status-ok{display:inline-flex;gap:8px;align-items:center;background:#E8F5E9;color:#1E7B34;font-weight:600;font-size:14.5px;border-radius:10px;padding:9px 14px;align-self:center}
-  .status-ok.rascunho{background:#FFF4D6;color:#7a5a00}
+  .status-ok{display:inline-flex;gap:8px;align-items:center;background:#E8F5E9;color:#1E7B34;font-weight:600;font-size:14.5px;border-radius:10px;padding:9px 14px;align-self:center;text-align:left}
+  .status-ok.rascunho{background:#FFF4D6;color:#6b4f00}
   .recibo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:22px}
   .recibo .check{width:92px;height:92px;border-radius:50%;background:#E6F3E9;color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:48px}
+  .recibo .check.espera{background:#FFF4D6;color:#8a6500;font-size:42px}
   .recibo h2{font-size:27px}
   .protocolo{background:var(--ink);color:#fff;border-radius:14px;padding:15px 26px;font:800 24px var(--display);letter-spacing:.04em}
   .recibo-det{width:100%;background:var(--branco);border:1px solid var(--fio);border-radius:14px;padding:6px 16px;text-align:left;font-size:15.5px}
@@ -124,16 +144,25 @@
   .recibo-det b{text-align:right}
   .mais{width:100%;border-top:1px solid var(--fio);margin-top:8px;padding-top:16px;display:flex;flex-direction:column;gap:10px;text-align:left}
   .mais h3{font:700 17px/1.3 var(--texto);margin:0}
-  .mini-mods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .mini{display:flex;flex-direction:column;align-items:center;gap:7px;border:2px solid var(--fio);border-radius:16px;background:var(--branco);padding:13px 8px;font:600 14.5px/1.25 var(--texto);color:var(--ink);cursor:pointer;text-align:center}
+  .mini-mods{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .mini{display:flex;flex-direction:column;align-items:center;gap:7px;border:2px solid var(--fio);border-radius:16px;background:var(--branco);padding:12px 6px;font:600 13.5px/1.25 var(--texto);color:var(--ink);cursor:pointer;text-align:center}
   .mini:active{transform:scale(.98);border-color:var(--c)}
-  .mini .icone{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--c-bg)}
-  .mini .icone svg{width:30px;height:30px}
+  .mini .icone{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--c-bg)}
+  .mini .icone svg{width:28px;height:28px}
+  .meus{display:flex;flex-direction:column;gap:10px}
+  .meu{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--branco);border:1px solid var(--fio);border-radius:14px;padding:11px 13px}
+  .meu .icone{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--c-bg)}
+  .meu .icone svg{width:28px;height:28px}
+  .meu b{display:block;font:800 15.5px/1.2 var(--display);letter-spacing:.02em}
+  .meu span.l{display:block;font-size:13.5px;color:var(--sutil);line-height:1.35}
+  .st{font:700 13px/1.3 var(--texto);border-radius:7px;padding:4px 8px;white-space:nowrap}
+  .st.ok{background:#E8F5E9;color:#1E7B34}.st.fila{background:#FFF4D6;color:#6b4f00}.st.erro{background:#FDECEA;color:#8C1D13}.st.demo{background:#EDF0F2;color:var(--sutil)}
+  .vazio{text-align:center;color:var(--sutil);padding:30px 10px;font-size:15.5px}
   .erro-msg{color:var(--erro);font-size:15.5px;font-weight:600;display:none}
   footer{padding:0 20px 18px;text-align:center;font-size:12.5px;color:var(--sutil)}
-  .faixa-demo{background:#0B1F33;color:#fff;font-size:13.5px;font-weight:600;text-align:center;padding:7px 12px}
   .oculta{display:none!important}
   .hidro-caixa{background:var(--branco);border:1.5px solid var(--fio);border-radius:14px;padding:14px 15px;display:flex;flex-direction:column;gap:10px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
@@ -146,110 +175,137 @@
   </div>
 </header>
 <div class="faixa-demo oculta" id="faixaDemo">Versão de demonstração · nada é gravado nem enviado</div>
+<div class="sr" aria-live="polite" id="anuncio"></div>
 
-<!-- TELA 0: escolha do módulo -->
+<!-- TELA 0: início -->
 <main id="t0">
-  <h2>O que você <span class="junto">encontrou?</span></h2>
+  <div class="cartao-aviso fila oculta" id="filaAviso" role="status"><span aria-hidden="true">⏳</span> <div><b id="filaTit"></b><span id="filaTxt">Saem sozinhos quando houver sinal, com o app aberto.</span><div class="acoes"><button class="btn-mini" id="btnFilaAgora" onclick="enviarFilaAgora()">Enviar agora</button></div></div></div>
+  <div class="cartao-aviso erro oculta" id="erroAviso" role="status"><span aria-hidden="true">⚠️</span> <div><b id="erroTit"></b><span>O sistema recusou. Toque para tentar de novo; se repetir, passe o protocolo ao gestor.</span><div class="acoes"><button class="btn-mini prim" onclick="reenviarErros()">Tentar de novo</button><button class="btn-mini" onclick="abreMeus()">Ver protocolos</button></div></div></div>
+  <div class="cartao-aviso oculta" id="vincInicio"><span aria-hidden="true">🔗</span> <div><b>Ainda no mesmo imóvel?</b><span id="vincInicioTxt"></span><div class="acoes"><button class="btn-mini" onclick="reiniciar()">Não, estou em outro local</button></div></div></div>
+  <div class="cartao-aviso oculta" id="retomar"><span aria-hidden="true">📝</span> <div><b>Apontamento em andamento</b><span id="retomarTxt"></span><div class="acoes"><button class="btn-mini prim" onclick="retomar()">Continuar</button><button class="btn-mini" onclick="descartarRascunho(true)">Apagar</button></div></div></div>
+  <h2 tabindex="-1">O que você <span class="junto">encontrou?</span></h2>
   <p class="ajuda">Escolha um. No final dá para apontar outro achado no mesmo imóvel, sem repetir o local.</p>
   <div class="modulos" id="listaModulos"></div>
+  <button class="btn-link" id="btnMeus" onclick="abreMeus()">Meus apontamentos</button>
 </main>
 
 <!-- TELA 1: investigação -->
 <main id="t1" class="oculta">
-  <p class="passo"><span class="rotulo">Passo 1 de 3 · O que você viu</span><span class="trilha"><span class="seg on"></span><span class="seg"></span><span class="seg"></span></span></p>
+  <p class="passo"><span class="rotulo">Passo 1 de 3 · O que você viu</span><span class="trilha" aria-hidden="true"><span class="seg on"></span><span class="seg"></span><span class="seg"></span></span></p>
   <div class="vinculo oculta" id="vinc1"></div>
-  <h2 id="invTitulo">Investigação rápida</h2>
+  <h2 id="invTitulo" tabindex="-1">O que você viu?</h2>
   <p class="ajuda" id="invAjuda"></p>
   <div id="invCorpo" style="display:flex;flex-direction:column;gap:18px"></div>
   <div>
     <label for="obs" id="obsRotulo">Observação <span style="color:var(--sutil);font-weight:500">(opcional)</span></label>
-    <textarea id="obs" rows="2" maxlength="240"></textarea>
+    <textarea id="obs" rows="3" maxlength="240"></textarea>
   </div>
-  <div class="erro-msg" id="erro1"></div>
-  <button class="btn" onclick="depoisInvestigacao()">Continuar ›</button>
-  <button class="btn fantasma" onclick="voltarInicio()">‹ Voltar</button>
+  <div class="erro-msg" id="erro1" role="alert"></div>
+  <button class="btn" onclick="depoisInvestigacao()"><span>Continuar ›</span></button>
+  <button class="btn fantasma volta" onclick="voltar()">‹ Voltar</button>
 </main>
 
 <!-- TELA 2: fotos -->
 <main id="t2" class="oculta">
-  <p class="passo"><span class="rotulo">Passo 2 de 3 · Fotos</span><span class="trilha"><span class="seg on"></span><span class="seg on"></span><span class="seg"></span></span></p>
-  <h2 id="fotosTitulo">Fotos</h2>
+  <p class="passo"><span class="rotulo">Passo 2 de 3 · Fotos</span><span class="trilha" aria-hidden="true"><span class="seg on"></span><span class="seg on"></span><span class="seg"></span></span></p>
+  <h2 id="fotosTitulo" tabindex="-1">Fotos</h2>
   <p class="ajuda">As fotos saem com data, hora e posição gravadas. Toque numa foto tirada para ampliar.</p>
   <div class="fotos" id="fotosCorpo"></div>
-  <button class="btn-link oculta" id="btnSemPerto" onclick="alternaSemPerto()"></button>
-  <div class="erro-msg" id="erro2"></div>
-  <div class="destino fora oculta" id="avisoFoto">💡 <span id="avisoFotoTxt"></span></div>
-  <button class="btn" id="btnFotos" onclick="depoisFotos()">Continuar ›</button>
-  <button class="btn fantasma" onclick="irPara(1)">‹ Voltar</button>
+  <button class="btn-alt oculta" id="btnSemPerto" aria-pressed="false" onclick="alternaSemPerto()"></button>
+  <div class="erro-msg" id="erro2" role="alert"></div>
+  <div class="aviso oculta" id="avisoFoto" role="status"><span aria-hidden="true">💡</span> <span id="avisoFotoTxt"></span></div>
+  <button class="btn" id="btnFotos" onclick="depoisFotos()"><span>Continuar ›</span></button>
+  <button class="btn fantasma volta" onclick="voltar()">‹ Voltar</button>
   <input type="file" id="cam" accept="image/*" capture="environment" class="oculta">
 </main>
 
 <!-- TELA 3: local + quem viu -->
 <main id="t3" class="oculta">
-  <p class="passo"><span class="rotulo">Passo 3 de 3 · Onde e quem viu</span><span class="trilha"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span></span></p>
+  <p class="passo"><span class="rotulo">Passo 3 de 3 · Onde e quem viu</span><span class="trilha" aria-hidden="true"><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span></span></p>
   <div class="vinculo oculta" id="vinc3"></div>
-  <h2 id="localTitulo">Confirme o local</h2>
+  <h2 id="localTitulo" tabindex="-1">Confirme o local</h2>
   <p class="ajuda" id="localAjuda"></p>
   <div id="mapa"></div>
-  <button class="btn-gps" onclick="pedirGps(false)">📍 Usar minha localização</button>
-  <div class="endereco"><span class="pin">📍</span><span id="endTxt">Localizando você no mapa…</span></div>
-  <div style="font-size:12px;color:var(--sutil);margin:-8px 2px 0" id="diag"></div>
+  <button class="btn-gps" onclick="pedirGps(false)"><span aria-hidden="true">📍</span> Usar minha localização</button>
+  <div class="endereco"><span class="pin" aria-hidden="true">📍</span><span id="endTxt" aria-live="polite">Localizando você no mapa…</span></div>
+  <div class="linha2">
+    <div>
+      <label for="numImovel">Nº na fachada</label>
+      <input type="text" id="numImovel" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Ex.: 245" aria-describedby="e_numImovel">
+    </div>
+    <button class="btn-alt" id="btnSemNum" aria-pressed="false" onclick="alternaSemNum()">Sem número visível</button>
+  </div>
+  <div class="erro-campo" id="e_numImovel">Digite o número da fachada ou toque em Sem número visível.</div>
+  <div>
+    <label for="complemento">Complemento <span style="color:var(--sutil);font-weight:500">(opcional)</span></label>
+    <input type="text" id="complemento" autocomplete="off" maxlength="60" placeholder="Ex.: casa 2, fundos, bloco B">
+  </div>
   <div>
     <label for="nome">Seu nome</label>
-    <input type="text" id="nome" placeholder="Nome e sobrenome" autocomplete="name">
+    <input type="text" id="nome" placeholder="Nome e sobrenome" autocomplete="name" aria-describedby="e_nome">
+    <div class="erro-campo" id="e_nome">Escreva nome e sobrenome.</div>
   </div>
   <div>
     <label for="fone">Celular para contato</label>
-    <input type="tel" id="fone" placeholder="(11) 99999-9999" autocomplete="tel" inputmode="tel">
+    <input type="tel" id="fone" placeholder="(11) 99999-9999" autocomplete="tel" inputmode="tel" aria-describedby="e_fone">
+    <div class="erro-campo" id="e_fone">Celular com DDD, só números.</div>
   </div>
   <div>
     <label for="unidade">Sigla da sua unidade</label>
-    <input type="text" id="unidade" placeholder="Ex.: GACE, OLMS" maxlength="7" autocapitalize="characters" oninput="this.value=this.value.toUpperCase()">
+    <input type="text" id="unidade" placeholder="Ex.: GACE, OLMS" maxlength="7" autocapitalize="characters" aria-describedby="e_unidade">
+    <div class="erro-campo" id="e_unidade">Escreva a sigla da sua unidade.</div>
+    <button class="btn-link" id="btnNaoSou" onclick="naoSouEu()" style="align-self:flex-start;padding-left:0">Não sou eu: limpar meus dados</button>
   </div>
-  <div class="destino" id="destinoUN">📬 <span>O aviso vai por e-mail ao gestor <b>Alexandre Marques</b>.</span></div>
-  <div class="nota-lgpd">🔒 <span>Seus dados identificam o registro e são usados somente no tratamento deste apontamento.</span></div>
-  <div class="erro-msg" id="erro3">Preencha nome, telefone e unidade.</div>
-  <div class="erro-msg" id="erro3loc">Marque o local no mapa.</div>
-  <button class="btn" id="btnEnviar" onclick="enviar()">Enviar apontamento</button>
-  <button class="btn fantasma" onclick="irPara(2)">‹ Voltar</button>
+  <div class="destino" id="destinoUN"><span aria-hidden="true">📬</span> <span id="destinoTxt">O aviso vai por e-mail ao gestor <b>Alexandre Marques</b>.</span></div>
+  <div class="nota-lgpd"><span aria-hidden="true">🔒</span> <span>Seus dados identificam o registro e são usados somente no tratamento deste apontamento.</span></div>
+  <div class="erro-msg" id="erro3" role="alert"></div>
+  <div class="erro-msg" id="erro3loc" role="alert">Marque o local no mapa.</div>
+  <button class="btn" id="btnEnviar" onclick="enviar()"><i class="barra" id="barraEnvio"></i><span id="btnEnviarTxt">Enviar apontamento</span></button>
+  <button class="btn fantasma volta" onclick="voltar()">‹ Voltar</button>
 </main>
 
 <!-- TELA 4: recibo -->
 <main id="t4" class="oculta">
   <div class="recibo">
-    <div class="check">✓</div>
-    <h2>Apontamento <span class="junto">registrado</span></h2>
+    <div class="check" id="reciboIcone" aria-hidden="true">✓</div>
+    <h2 id="reciboTitulo" tabindex="-1">Apontamento <span class="junto">registrado</span></h2>
     <p class="ajuda" id="reciboMsg" style="margin:0"></p>
     <div class="protocolo" id="protoTxt">EMP-2026-000000</div>
+    <button class="btn-mini" id="btnCompartilha" onclick="compartilhaProto()">Copiar ou enviar o protocolo</button>
     <div class="recibo-det" id="reciboDet"></div>
     <div class="status-ok" id="statusEnvio"></div>
     <div class="mais">
       <h3>Viu mais alguma coisa neste imóvel?</h3>
-      <p class="ajuda" style="font-size:14.5px">O local, o hidrômetro e seus dados já vão preenchidos. Só faltam as fotos e as perguntas.</p>
+      <p class="ajuda" style="font-size:14.5px">O local, o hidrômetro e seus dados já vão preenchidos. Só faltam as perguntas e as fotos.</p>
       <div class="mini-mods" id="miniMods"></div>
     </div>
-    <button class="btn" onclick="reiniciar()">Novo apontamento em outro local</button>
+    <button class="btn" onclick="reiniciar()"><span>Novo apontamento em outro local</span></button>
   </div>
 </main>
-<footer>Cadastro Inteligente · uso interno Sabesp<br>versão 1.0 (demonstração) · 12/12/2026</footer>
+
+<!-- TELA 5: meus apontamentos -->
+<main id="t5" class="oculta">
+  <h2 tabindex="-1">Meus apontamentos</h2>
+  <p class="ajuda">Os últimos registrados neste aparelho. Passe o protocolo ao gestor se precisar falar sobre um deles.</p>
+  <div class="meus" id="meusLista"></div>
+  <button class="btn fantasma volta" onclick="voltar()">‹ Voltar</button>
+</main>
+<footer>Cadastro Inteligente · uso interno Sabesp<br>versão 1.1 · 12/12/2026</footer>
 </div>
 
-<div id="visor" class="oculta" onclick="this.classList.add('oculta')">
+<div id="visor" class="oculta" onclick="fechaVisor()">
   <img alt="foto ampliada"><div class="dica"></div><button class="fechar">Fechar</button>
 </div>
 
 <script>
 /* ========== CONFIGURAÇÃO ==========
-   FLUXOS: um fluxo Power Automate (gatilho HTTP) por módulo. Vazio = modo rascunho (não envia).
+   FLUXOS: um fluxo Power Automate (gatilho HTTP) por módulo. Todos vazios = modo demonstração (nada é enviado).
    Os destinatários do e-mail são definidos DENTRO de cada fluxo, nunca pelo app.
    GESTOR: nome exibido no app, apenas informativo. */
-const FLUXOS={
-  obra:'',
-  fraude:'',
-  economias:''
-};
+const FLUXOS={obra:'',fraude:'',economias:'',fonte:''};
 const GESTOR='Alexandre Marques';
-const VERSAO='1.0';
+const VERSAO='1.1';
+const DEMO=Object.values(FLUXOS).every(v=>!v);
 
 /* Base de Unidades de Negócio.
    1) UN_POLY: polígonos para onde a UN corta municípios (RMSP). A carregar da base oficial.
@@ -264,17 +320,22 @@ const MUN_UN={ // SEMENTE (validar com a base oficial antes de publicar)
 
 /* ========== ícones ========== */
 const SVG={
-  obra:'<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="9" width="9" height="12" rx="1" fill="#0093DD"/><rect x="5.5" y="11.2" width="2" height="2" rx=".4" fill="#EAF7FF"/><rect x="8.6" y="11.2" width="2" height="2" rx=".4" fill="#EAF7FF"/><rect x="5.5" y="14.6" width="2" height="2" rx=".4" fill="#EAF7FF"/><rect x="8.6" y="14.6" width="2" height="2" rx=".4" fill="#EAF7FF"/><path d="M16 21V4.5M16 4.5h5.5M16 4.5 12.5 7M21 4.5v3.2" stroke="#C9720E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="19.6" y="7.7" width="2.8" height="2.2" rx=".4" fill="#C9720E"/><path d="M2 21.3h20" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
-  fraude:'<svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="13" r="8" fill="#0093DD"/><circle cx="11" cy="13" r="5.6" fill="#EAF7FF"/><path d="M11 13l3-3" stroke="#0B1F33" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="13" r="1.1" fill="#0B1F33"/><rect x="7.6" y="15.2" width="6.8" height="1.9" rx=".5" fill="#66BEEA"/><circle cx="18.6" cy="5.6" r="4" fill="#B42318"/><path d="M18.6 3.6v2.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="18.6" cy="7.7" r=".9" fill="#fff"/></svg>',
-  economias:'<svg viewBox="0 0 24 24" fill="none"><path d="M2.5 11.5 7.5 7l5 4.5V20h-10v-8.5Z" fill="#0093DD"/><rect x="5.6" y="14" width="2.6" height="2.6" rx=".4" fill="#EAF7FF"/><path d="M12.5 10.5h9V20h-9" fill="#66BEEA"/><path d="M12 7h10l1 3.3a1.8 1.8 0 0 1-3.4.6 1.8 1.8 0 0 1-3.3 0 1.8 1.8 0 0 1-3.3 0A1.8 1.8 0 0 1 11 10.3L12 7Z" fill="#0E7C66"/><rect x="14.4" y="13.4" width="3" height="6.6" fill="#0B1F33" opacity=".5"/><path d="M1.6 20.4h21" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
-  predio:'<svg viewBox="0 0 24 24" fill="none"><rect x="6" y="3.5" width="12" height="17" rx="1.2" fill="#0093DD"/><rect x="8.3" y="6" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="13.1" y="6" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="8.3" y="10" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="13.1" y="10" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="8.3" y="14" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="13.1" y="14" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="10.7" y="17.5" width="2.6" height="3" fill="#0B1F33" opacity=".55"/><path d="M4.5 20.9h15" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
-  casas:'<svg viewBox="0 0 24 24" fill="none"><path d="M3 11.2 8 7l5 4.2V19H3v-7.8Z" fill="#0093DD"/><path d="M11.5 10.4 16 6.6l5 4.2V19h-8.5" fill="#66BEEA"/><rect x="5.6" y="13.6" width="2.4" height="2.4" rx=".4" fill="#EAF7FF"/><rect x="16.6" y="13.2" width="2.4" height="2.4" rx=".4" fill="#EAF7FF"/><path d="M2 19.4h20" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
-  loja:'<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 9.5h15V19h-15V9.5Z" fill="#66BEEA"/><path d="M4 5h16l1.4 4a2.2 2.2 0 0 1-2.2 1.6c-1.2 0-2-.8-2.2-1.6-.2.8-1 1.6-2.2 1.6s-2-.8-2.2-1.6c-.2.8-1 1.6-2.2 1.6s-2-.8-2.2-1.6c-.2.8-1 1.6-2.2 1.6A2.2 2.2 0 0 1 2.6 9L4 5Z" fill="#0093DD"/><rect x="6.6" y="12" width="4.2" height="7" fill="#0B1F33" opacity=".5"/><rect x="13" y="12" width="4.4" height="4" rx=".5" fill="#EAF7FF"/><path d="M3 19.4h18" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
-  misto:'<svg viewBox="0 0 24 24" fill="none"><path d="M4 20.5V9l6-2.5V20.5" fill="#0093DD"/><path d="M10 20.5V11h7v9.5" fill="#66BEEA"/><path d="M13 7.5V4.8l7-1.3v4" stroke="#C9720E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 7.5v13" stroke="#C9720E" stroke-width="1.6" stroke-linecap="round"/><rect x="12" y="13" width="3" height="2" rx=".4" fill="#EAF7FF"/><path d="M2.6 20.9h18.8" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
-  casaLoja:'<svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5 9 6.5l6 5V19H3v-7.5Z" fill="#0093DD"/><rect x="7.6" y="14" width="2.8" height="5" fill="#0B1F33" opacity=".5"/><path d="M13 13h8v6h-8" fill="#66BEEA"/><path d="M12.6 10.5h8.8l.9 2.4a1.5 1.5 0 0 1-2.9.5 1.5 1.5 0 0 1-2.8 0 1.5 1.5 0 0 1-2.8 0 1.5 1.5 0 0 1-2.1-.6l.9-2.3Z" fill="#0E7C66"/><path d="M2 19.4h20" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
-  fabrica:'<svg viewBox="0 0 24 24" fill="none"><path d="M3 20V11l5 3v-3l5 3v-3l5 3V5h3v15H3Z" fill="#0093DD"/><rect x="5.4" y="15.6" width="2.4" height="2" rx=".4" fill="#EAF7FF"/><rect x="10.2" y="15.6" width="2.4" height="2" rx=".4" fill="#EAF7FF"/><rect x="15" y="15.6" width="2.4" height="2" rx=".4" fill="#EAF7FF"/><path d="M2 20.4h20" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
-  publico:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 3 21 8H3l9-5Z" fill="#0093DD"/><rect x="3.5" y="8.6" width="17" height="1.6" fill="#66BEEA"/><path d="M6 11v6.5M10 11v6.5M14 11v6.5M18 11v6.5" stroke="#0093DD" stroke-width="2" stroke-linecap="round"/><rect x="3" y="18.2" width="18" height="2" rx=".5" fill="#0B1F33" opacity=".7"/></svg>',
-  casa:'<svg viewBox="0 0 24 24" fill="none"><path d="M4 11 12 4.5l8 6.5v9H4v-9Z" fill="#0093DD"/><rect x="10.3" y="14" width="3.4" height="6" fill="#0B1F33" opacity=".5"/><rect x="6.6" y="12.4" width="2.6" height="2.6" rx=".4" fill="#EAF7FF"/><rect x="14.8" y="12.4" width="2.6" height="2.6" rx=".4" fill="#EAF7FF"/><path d="M2.6 20.4h18.8" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>'
+  obra:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="9" width="9" height="12" rx="1" fill="#0093DD"/><rect x="5.5" y="11.2" width="2" height="2" rx=".4" fill="#EAF7FF"/><rect x="8.6" y="11.2" width="2" height="2" rx=".4" fill="#EAF7FF"/><rect x="5.5" y="14.6" width="2" height="2" rx=".4" fill="#EAF7FF"/><rect x="8.6" y="14.6" width="2" height="2" rx=".4" fill="#EAF7FF"/><path d="M16 21V4.5M16 4.5h5.5M16 4.5 12.5 7M21 4.5v3.2" stroke="#C9720E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="19.6" y="7.7" width="2.8" height="2.2" rx=".4" fill="#C9720E"/><path d="M2 21.3h20" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  fraude:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="13" r="8" fill="#0093DD"/><circle cx="11" cy="13" r="5.6" fill="#EAF7FF"/><path d="M11 13l3-3" stroke="#0B1F33" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="13" r="1.1" fill="#0B1F33"/><rect x="7.6" y="15.2" width="6.8" height="1.9" rx=".5" fill="#66BEEA"/><circle cx="18.6" cy="5.6" r="4" fill="#B42318"/><path d="M18.6 3.6v2.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="18.6" cy="7.7" r=".9" fill="#fff"/></svg>',
+  economias:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 11.5 7.5 7l5 4.5V20h-10v-8.5Z" fill="#0093DD"/><rect x="5.6" y="14" width="2.6" height="2.6" rx=".4" fill="#EAF7FF"/><path d="M12.5 10.5h9V20h-9" fill="#66BEEA"/><path d="M12 7h10l1 3.3a1.8 1.8 0 0 1-3.4.6 1.8 1.8 0 0 1-3.3 0 1.8 1.8 0 0 1-3.3 0A1.8 1.8 0 0 1 11 10.3L12 7Z" fill="#0E7C66"/><rect x="14.4" y="13.4" width="3" height="6.6" fill="#0B1F33" opacity=".5"/><path d="M1.6 20.4h21" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  fonte:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.8" y="8.5" width="13.5" height="8" rx="4" fill="#0093DD"/><path d="M4.5 11.2h8" stroke="#EAF7FF" stroke-width="1.3" stroke-linecap="round"/><path d="M15.8 10.5h3.6l2.8 3.2v2.8h-6.4v-6Z" fill="#5B3FA8"/><rect x="17" y="11.4" width="2.4" height="2" rx=".4" fill="#EEE9FA"/><path d="M1.8 16.5h20.4" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/><circle cx="6" cy="17.6" r="1.9" fill="#0B1F33"/><circle cx="18" cy="17.6" r="1.9" fill="#0B1F33"/><path d="M8.6 3.2c-1.3 1.8-2 2.9-2 3.7a2 2 0 0 0 4 0c0-.8-.7-1.9-2-3.7Z" fill="#5B3FA8"/></svg>',
+  predio:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="1.2" fill="#0093DD"/><rect x="8.3" y="6" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="13.1" y="6" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="8.3" y="10" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="13.1" y="10" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="8.3" y="14" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="13.1" y="14" width="2.6" height="2.4" rx=".5" fill="#EAF7FF"/><rect x="10.7" y="17.5" width="2.6" height="3" fill="#0B1F33" opacity=".55"/><path d="M4.5 20.9h15" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  casas:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.2 8 7l5 4.2V19H3v-7.8Z" fill="#0093DD"/><path d="M11.5 10.4 16 6.6l5 4.2V19h-8.5" fill="#66BEEA"/><rect x="5.6" y="13.6" width="2.4" height="2.4" rx=".4" fill="#EAF7FF"/><rect x="16.6" y="13.2" width="2.4" height="2.4" rx=".4" fill="#EAF7FF"/><path d="M2 19.4h20" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  loja:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 9.5h15V19h-15V9.5Z" fill="#66BEEA"/><path d="M4 5h16l1.4 4a2.2 2.2 0 0 1-2.2 1.6c-1.2 0-2-.8-2.2-1.6-.2.8-1 1.6-2.2 1.6s-2-.8-2.2-1.6c-.2.8-1 1.6-2.2 1.6s-2-.8-2.2-1.6c-.2.8-1 1.6-2.2 1.6A2.2 2.2 0 0 1 2.6 9L4 5Z" fill="#0093DD"/><rect x="6.6" y="12" width="4.2" height="7" fill="#0B1F33" opacity=".5"/><rect x="13" y="12" width="4.4" height="4" rx=".5" fill="#EAF7FF"/><path d="M3 19.4h18" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  misto:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20.5V9l6-2.5V20.5" fill="#0093DD"/><path d="M10 20.5V11h7v9.5" fill="#66BEEA"/><path d="M13 7.5V4.8l7-1.3v4" stroke="#C9720E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 7.5v13" stroke="#C9720E" stroke-width="1.6" stroke-linecap="round"/><rect x="12" y="13" width="3" height="2" rx=".4" fill="#EAF7FF"/><path d="M2.6 20.9h18.8" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  casaLoja:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.5 9 6.5l6 5V19H3v-7.5Z" fill="#0093DD"/><rect x="7.6" y="14" width="2.8" height="5" fill="#0B1F33" opacity=".5"/><path d="M13 13h8v6h-8" fill="#66BEEA"/><path d="M12.6 10.5h8.8l.9 2.4a1.5 1.5 0 0 1-2.9.5 1.5 1.5 0 0 1-2.8 0 1.5 1.5 0 0 1-2.8 0 1.5 1.5 0 0 1-2.1-.6l.9-2.3Z" fill="#0E7C66"/><path d="M2 19.4h20" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  fabrica:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20V11l5 3v-3l5 3v-3l5 3V5h3v15H3Z" fill="#0093DD"/><rect x="5.4" y="15.6" width="2.4" height="2" rx=".4" fill="#EAF7FF"/><rect x="10.2" y="15.6" width="2.4" height="2" rx=".4" fill="#EAF7FF"/><rect x="15" y="15.6" width="2.4" height="2" rx=".4" fill="#EAF7FF"/><path d="M2 20.4h20" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  publico:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 21 8H3l9-5Z" fill="#0093DD"/><rect x="3.5" y="8.6" width="17" height="1.6" fill="#66BEEA"/><path d="M6 11v6.5M10 11v6.5M14 11v6.5M18 11v6.5" stroke="#0093DD" stroke-width="2" stroke-linecap="round"/><rect x="3" y="18.2" width="18" height="2" rx=".5" fill="#0B1F33" opacity=".7"/></svg>',
+  casa:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5v9H4v-9Z" fill="#0093DD"/><rect x="10.3" y="14" width="3.4" height="6" fill="#0B1F33" opacity=".5"/><rect x="6.6" y="12.4" width="2.6" height="2.6" rx=".4" fill="#EAF7FF"/><rect x="14.8" y="12.4" width="2.6" height="2.6" rx=".4" fill="#EAF7FF"/><path d="M2.6 20.4h18.8" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  poco:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h14M7 4.5v5M17 4.5v5M12 4.5v6" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/><rect x="10.4" y="9.6" width="3.2" height="2.6" rx=".5" fill="#5B3FA8"/><path d="M4 12h16v8.5H4z" fill="#0093DD"/><path d="M4 14.6h16M4 17.4h16M9.3 12v2.6M14.7 14.6v2.8M9.3 17.4v3.1" stroke="#66BEEA" stroke-width="1.1"/><path d="M2.6 20.9h18.8" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  pipa:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1.8" y="8.5" width="13.5" height="8" rx="4" fill="#0093DD"/><path d="M4.5 11.2h8" stroke="#EAF7FF" stroke-width="1.3" stroke-linecap="round"/><path d="M15.8 10.5h3.6l2.8 3.2v2.8h-6.4v-6Z" fill="#5B3FA8"/><rect x="17" y="11.4" width="2.4" height="2" rx=".4" fill="#EEE9FA"/><path d="M1.8 16.5h20.4" stroke="#0B1F33" stroke-width="1.4" stroke-linecap="round"/><circle cx="6" cy="17.6" r="1.9" fill="#0B1F33"/><circle cx="18" cy="17.6" r="1.9" fill="#0B1F33"/></svg>',
+  chuva:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10.5a4 4 0 0 1 7.7-1.6A3.2 3.2 0 1 1 17 15H7.5a2.3 2.3 0 0 1-.5-4.5Z" fill="#66BEEA"/><path d="M8 17.5 7 20M12 17.5l-1 2.5M16 17.5l-1 2.5" stroke="#0093DD" stroke-width="1.6" stroke-linecap="round"/><rect x="15.5" y="17" width="6" height="4.5" rx="1" fill="#5B3FA8" opacity=".9"/></svg>',
+  gota:'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c-3.4 4.6-5.2 7.6-5.2 10a5.2 5.2 0 0 0 10.4 0c0-2.4-1.8-5.4-5.2-10Z" fill="#0093DD"/><path d="M9.6 13.6a2.6 2.6 0 0 0 2.4 2.6" stroke="#EAF7FF" stroke-width="1.4" stroke-linecap="round"/><circle cx="18.5" cy="6" r="3" fill="#5B3FA8"/><path d="M17.5 6h2M18.5 5v2" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>'
 };
 
 /* ========== MÓDULOS ==========
@@ -282,17 +343,17 @@ const SVG={
    Seção: cartoes (escolha única com ícone), grade (escolha única), multi (várias), hidro (sim/não + nº), num (nº do hidrômetro).
    Foto: nivel obrig (sem ela não segue), ideal (avisa uma vez), opc. */
 const ACHADOS_HIDRO=['Lacre violado','Ímã no hidrômetro','Cúpula perfurada ou quebrada','Hidrômetro parado','Hidrômetro invertido'];
-const tem=(e,v)=>(e.achados||[]).includes(v);
+const tem=(e,v,campo)=>(e[campo||'achados']||[]).includes(v);
 const MOD={
   obra:{
     prefixo:'EMP',nome:'Obra em construção',desc:'Prédio, condomínio ou casas sendo construídos',c:'#C9720E',cbg:'#FBEEDC',
-    titulo:'Investigação rápida',ajuda:'Tudo em toques, nada de digitar. Na dúvida, escolha o mais parecido.',
+    titulo:'Como está a obra?',ajuda:'Tudo em toques, nada de digitar. Na dúvida, escolha o mais parecido.',
     onde:'da obra',sobre:'a obra',fotosTitulo:'Registre a obra',
-    obs:'Ex.: obra parada, já tem gente morando, nome do empreendimento…',
+    obs:'Ex.: nome do empreendimento, nº de torres, ligação provisória de obra…',
     secoes:[
-      {id:'tipo',tipo:'cartoes',titulo:'Tipo de obra',obrig:true,ops:[['Prédio residencial','predio'],['Casas / condomínio','casas'],['Comercial','loja'],['Misto / outro','misto']]},
-      {id:'estagio',tipo:'grade',titulo:'Estágio da obra',obrig:true,ops:['Terreno / fundação','Estrutura subindo','Acabamento','Pronta ou habitada']},
-      {id:'porte',tipo:'grade',titulo:'Tamanho estimado',opc:'(nº de unidades)',ops:['até 10','11 a 50','51 a 200','mais de 200',{v:'não sei',r:'Não dá para estimar',larga:true}]},
+      {id:'tipo',tipo:'cartoes',titulo:'Tipo de obra',obrig:true,ops:[['Prédio residencial','predio'],['Casas ou condomínio','casas'],['Comercial','loja'],['Misto ou outro','misto']]},
+      {id:'estagio',tipo:'grade',titulo:'Estágio da obra',obrig:true,ops:['Terreno ou fundação','Estrutura subindo','Acabamento','Pronta, ainda vazia','Já tem gente morando','Obra parada']},
+      {id:'porte',tipo:'grade',titulo:'Tamanho estimado',opc:'(nº de unidades)',ops:['até 10','11 a 50','51 a 200','mais de 200',{v:'não sei',r:'Não deu para estimar',larga:true}]},
       {id:'hidro',tipo:'hidro',titulo:'Hidrômetro visível?'}
     ],
     erro:'Escolha o tipo e o estágio da obra.',
@@ -302,35 +363,47 @@ const MOD={
         {id:'frente2',rot:'Frente da obra (ângulo 2)',txt:'Ângulo 2',nivel:'ideal'},
         {id:'frente3',rot:'Frente da obra (ângulo 3)',txt:'Ângulo 3',nivel:'opc'}]},
       {id:'placa',rot:'Placa da construtora',ajuda:'A placa tem o nome do empreendimento e o nº de unidades.',nivel:'opc',ic:'🏷️'},
+      ...(e.estagio==='Já tem gente morando'?[{id:'moradores',rot:'Sinais de moradores',ajuda:'Cortina, varal, carro na garagem, caixas de correio. É o que confirma a ocupação.',nivel:'ideal',ic:'🪟'}]:[]),
       {id:'hidrometro',rot:'Hidrômetro',ajuda:'Se houver hidrômetro visível, fotografe o número dele.',nivel:'opc',ic:'🔢'}],
     campos:e=>({tipo:e.tipo,estagio:e.estagio,porte:e.porte||'não sei',hidrometroVisivel:e.hidro==='sim',
       hidrometroNumero:e.hidro==='sim'?limpa(e.hidroNum,40):''}),
     recibo:(e,p)=>[['Tipo',e.tipo+' · '+e.estagio],['Tamanho',p.porte],['Hidrômetro',e.hidro==='sim'?(p.hidrometroNumero||'visível'):'não visto']]
   },
   fraude:{
-    prefixo:'FRA',nome:'Hidrômetro ou ligação',desc:'By pass, ímã, lacre violado, sem hidrômetro…',c:'#B42318',cbg:'#FDECEA',
+    prefixo:'FRA',nome:'Hidrômetro ou ligação',desc:'By-pass, ímã, lacre violado, sem hidrômetro…',c:'#9E1F63',cbg:'#FBE9F2',
     titulo:'O que tem de errado?',ajuda:'Marque tudo o que você viu. Na dúvida, marque o mais parecido e explique na observação.',
     onde:'do imóvel',sobre:'o imóvel',fotosTitulo:'Registre o que você viu',
     aviso:'<b>Segurança primeiro.</b> Não mexa no cavalete e não discuta com o morador. Se não der para fotografar de perto com tranquilidade, registre só a fachada e o local.',
     obs:'Ex.: tubo saindo antes do hidrômetro, ímã preso na lateral, imóvel com piscina…',
     secoes:[
       {id:'achados',tipo:'multi',titulo:'O que você viu?',opc:'(pode marcar mais de um)',obrig:true,
-        ops:['Sem hidrômetro','By pass','Lacre violado','Ímã no hidrômetro','Cúpula perfurada ou quebrada','Hidrômetro parado','Hidrômetro invertido','Religado sem ordem',{v:'Outra irregularidade',r:'Outra irregularidade',larga:true}]},
-      {id:'hidroNum',tipo:'num',titulo:'Nº do hidrômetro',opc:'(se deu para ler)',mostra:e=>!tem(e,'Sem hidrômetro')}
+        ops:['Sem hidrômetro','By-pass','Lacre violado','Ímã no hidrômetro','Cúpula perfurada ou quebrada','Hidrômetro parado','Hidrômetro invertido','Religado sem ordem','Derivação para outro imóvel','Outra irregularidade']},
+      {id:'hidroNum',tipo:'num',titulo:'Número do hidrômetro',opc:'(se deu para ler)',mostra:e=>!tem(e,'Sem hidrômetro')}
     ],
     erro:'Marque ao menos uma coisa que você viu.',
     obsObrig:e=>tem(e,'Outra irregularidade'),
     fotos:e=>{
       const sem=tem(e,'Sem hidrômetro'),seguro=!e.semPerto;
+      // quando a prova está no cano (by-pass, derivação, religação), a foto da tubulação passa a ser a principal
+      const noCano=tem(e,'By-pass')||tem(e,'Derivação para outro imóvel')||tem(e,'Religado sem ordem');
+      const dicaPerto=sem?'Mostre onde deveria estar o hidrômetro, ou a ligação direta.':
+        tem(e,'Ímã no hidrômetro')?'Fotografe a lateral do hidrômetro, onde o ímã fica preso.':
+        tem(e,'Hidrômetro invertido')?'Mostre a seta gravada no corpo do hidrômetro.':
+        'Enquadre o visor, o número e o lacre. Se houver furo ou quebra, chegue perto.';
+      const dicaCano=tem(e,'Religado sem ordem')?'Mostre o registro e o lacre de corte rompido.':
+        tem(e,'Derivação para outro imóvel')?'Mostre o cano saindo depois do hidrômetro e indo para o outro imóvel.':
+        'Mostre a entrada e a saída de água. É onde aparece o by-pass ou a derivação.';
       return [
-        {id:'perto',rot:sem?'Cavalete ou ponto de entrada':'Hidrômetro de perto',ajuda:sem?'Mostre onde deveria estar o hidrômetro, ou a ligação direta.':'Enquadre o visor, o número e o lacre. Se houver ímã ou furo, chegue perto.',nivel:seguro?'obrig':'opc',ic:'🔍'},
-        {id:'ligacao',rot:'Ligação e tubulação',ajuda:'Mostre a entrada e a saída de água. É onde aparece o by pass.',nivel:seguro?'ideal':'opc',ic:'🔧'},
+        {id:'perto',rot:sem?'Cavalete ou ponto de entrada':'Hidrômetro de perto',ajuda:dicaPerto,nivel:seguro?'obrig':'opc',ic:'🔍'},
+        {id:'ligacao',rot:'Ligação e tubulação',ajuda:dicaCano,nivel:seguro?(noCano?'obrig':'ideal'):'opc',ic:'🔧'},
         {id:'fachada',rot:'Fachada com o número',ajuda:'Ajuda a equipe a achar o imóvel na vistoria.',nivel:seguro?'ideal':'obrig',ic:'🏠'},
         {id:'detalhe',rot:'Outro detalhe',ajuda:'Qualquer outra coisa que chamou atenção.',nivel:'opc',ic:'📷'}];
     },
     campos:e=>{
       const sem=tem(e,'Sem hidrômetro'),ach=(e.achados||[]).join('; ');
-      return {tipo:ach,achados:ach,semHidrometro:sem,hidrometroNumero:sem?'':limpa(e.hidroNum,40),fotoDePerto:!e.semPerto};
+      // natureza: separa irregularidade (fiscalização) de anomalia de medição (troca de hidrômetro) para a triagem
+      const irreg=(e.achados||[]).some(x=>!['Hidrômetro parado','Cúpula perfurada ou quebrada','Hidrômetro invertido'].includes(x));
+      return {tipo:ach,achados:ach,natureza:irreg?'Irregularidade':'Anomalia de medição',semHidrometro:sem,hidrometroNumero:sem?'':limpa(e.hidroNum,40),fotoDePerto:!e.semPerto};
     },
     recibo:(e,p)=>[['Achados',p.achados],['Hidrômetro',p.semHidrometro?'sem hidrômetro':(p.hidrometroNumero||'não lido')]]
   },
@@ -343,10 +416,10 @@ const MOD={
       {id:'uso',tipo:'cartoes',titulo:'Uso que você vê',obrig:true,ops:[['Comércio ou serviço','loja'],['Casa e comércio','casaLoja'],['Várias casas no lote','casas'],['Indústria ou depósito','fabrica'],['Órgão público ou entidade','publico'],['Só residência','casa']]},
       {id:'atividade',tipo:'grade',titulo:'Que atividade?',obrig:true,mostra:e=>['Comércio ou serviço','Casa e comércio'].includes(e.uso),
         ops:['Oficina ou lava rápido','Bar, restaurante ou padaria','Loja ou mercado','Salão, clínica ou escritório','Escola, igreja ou academia','Outra atividade']},
-      {id:'unidades',tipo:'grade',titulo:'Quantas unidades parece ter?',opc:'(casas, salas ou lojas)',ops:['1','2','3 a 5','6 ou mais',{v:'não sei',r:'Não dá para contar',larga:true}],
+      {id:'unidades',tipo:'grade',titulo:'Quantas unidades parece ter?',opc:'(casas, salas ou lojas)',ops:['1','2','3 a 5','6 ou mais',{v:'não sei',r:'Não deu para contar',larga:true}],
         dica:'Conte campainhas, caixas de correio, portas ou relógios de luz.'},
       {id:'qtdHidro',tipo:'grade',titulo:'Quantos hidrômetros você vê?',ops:['1','2','3 ou mais','Nenhum visível']},
-      {id:'hidroNum',tipo:'num',titulo:'Nº do hidrômetro',opc:'(se deu para ler)',mostra:e=>e.qtdHidro&&e.qtdHidro!=='Nenhum visível'}
+      {id:'hidroNum',tipo:'num',titulo:'Número do hidrômetro',opc:'(se deu para ler)',mostra:e=>e.qtdHidro&&e.qtdHidro!=='Nenhum visível'}
     ],
     erro:'Escolha o uso que você vê e, se for comércio, a atividade.',
     fotos:e=>{
@@ -361,87 +434,261 @@ const MOD={
     campos:e=>({tipo:e.uso,usoReal:e.uso,atividade:e.atividade||'',unidadesAparentes:e.unidades||'não sei',
       hidrometrosVistos:e.qtdHidro||'não informado',hidrometroNumero:(e.qtdHidro&&e.qtdHidro!=='Nenhum visível')?limpa(e.hidroNum,40):''}),
     recibo:(e,p)=>[['Uso',p.usoReal+(p.atividade?' · '+p.atividade:'')],['Unidades',p.unidadesAparentes],['Hidrômetros',p.hidrometrosVistos+(p.hidrometroNumero?' · '+p.hidrometroNumero:'')]]
+  },
+  fonte:{
+    prefixo:'FON',nome:'Fonte alternativa',desc:'Poço, caminhão pipa ou outra água que não é da Sabesp',c:'#5B3FA8',cbg:'#EEE9FA',
+    titulo:'Que fonte de água é essa?',ajuda:'A água que não passa pelo hidrômetro também vira esgoto. Por isso a fonte precisa estar no cadastro.',
+    onde:'do imóvel',sobre:'o imóvel',fotosTitulo:'Registre a fonte',
+    obs:'Ex.: caminhão vem toda semana, poço no fundo do terreno, nome da empresa de pipa…',
+    secoes:[
+      {id:'fonte',tipo:'cartoes',titulo:'Tipo de fonte',obrig:true,ops:[['Poço','poco'],['Caminhão pipa','pipa'],['Chuva ou reúso','chuva'],['Outra fonte','gota']]},
+      {id:'evidencias',tipo:'multi',titulo:'O que você viu?',opc:'(pode marcar mais de um)',obrig:true,
+        ops:['Poço ou bomba no imóvel','Caminhão abastecendo','Cisterna ou reservatório grande','Mangueira ou cano vindo de fora','Placa ou anúncio de pipa','Morador ou funcionário contou']},
+      {id:'usoFonte',tipo:'grade',titulo:'Quem usa essa água?',ops:['Residência','Comércio ou serviço','Indústria','Condomínio',{v:'não sei',r:'Não deu para saber',larga:true}]},
+      {id:'temHidro',tipo:'grade',titulo:'O imóvel também tem hidrômetro Sabesp?',ops:['Sim','Não',{v:'não vi',r:'Não deu para ver',larga:true}]},
+      {id:'hidroNum',tipo:'num',titulo:'Número do hidrômetro',opc:'(se deu para ler)',mostra:e=>e.temHidro==='Sim'}
+    ],
+    erro:'Escolha o tipo de fonte e marque o que você viu.',
+    fotos:e=>{
+      const pipa=e.fonte==='Caminhão pipa',poco=e.fonte==='Poço';
+      // se a única evidência é o relato, não há fonte para fotografar: a fachada vira a prova principal
+      const soRelato=(e.evidencias||[]).length===1&&tem(e,'Morador ou funcionário contou','evidencias');
+      return [
+        {id:'fonte',rot:pipa?'Caminhão abastecendo':(poco?'Poço ou bomba':'A fonte de água'),ajuda:pipa?'Pegue o caminhão e, se der, a placa ou o nome da empresa.':'Mostre o poço, a bomba, a cisterna ou a tubulação.',nivel:soRelato?'opc':'obrig',ic:pipa?'🚚':'💧'},
+        {id:'fachada',rot:'Fachada com o número',ajuda:'Ajuda a equipe a achar o imóvel.',nivel:soRelato?'obrig':'ideal',ic:'🏠'},
+        {id:'reservatorio',rot:'Reservatório ou ligação',ajuda:'Cisterna, caixa grande ou cano que recebe essa água.',nivel:'opc',ic:'🛢️'},
+        {id:'hidrometro',rot:'Hidrômetro',ajuda:'Se o imóvel tiver hidrômetro Sabesp, fotografe o número.',nivel:'opc',ic:'🔢'}];
+    },
+    campos:e=>({tipo:e.fonte,fonte:e.fonte,evidencias:(e.evidencias||[]).join('; '),
+      soRelato:(e.evidencias||[]).length===1&&tem(e,'Morador ou funcionário contou','evidencias'),usoFonte:e.usoFonte||'não sei',
+      temHidrometro:e.temHidro||'não informado',hidrometroNumero:e.temHidro==='Sim'?limpa(e.hidroNum,40):''}),
+    recibo:(e,p)=>[['Fonte',p.fonte],['O que viu',p.evidencias],['Uso',p.usoFonte],['Hidrômetro Sabesp',p.temHidrometro+(p.hidrometroNumero?' · '+p.hidrometroNumero:'')]]
   }
 };
-const ORDEM=['obra','fraude','economias'];
-if(Object.values(FLUXOS).every(v=>!v))document.getElementById('faixaDemo').classList.remove('oculta');
+/* fora da demonstração, só aparecem os módulos que já têm fluxo: dá para ligar um módulo de cada vez */
+const ORDEM=['obra','fraude','economias','fonte'].filter(m=>DEMO||FLUXOS[m]);
 
-const est={mod:null,resp:{},fotos:{},slot:null,lat:-23.55,lon:-46.63,gpsOk:false,gpsPedido:false,gpsLat:null,gpsLon:null,
+const est={tela:0,mod:null,resp:{},fotos:{},slot:null,lat:-23.55,lon:-46.63,gpsOk:false,gpsPedido:false,gpsLat:null,gpsLon:null,gpsPrec:null,
   fixManual:false,endereco:'',municipio:'',un:null,geoSeq:0,ocupadoAte:0,protoAtual:null,avisoIdealOk:false,
-  vinculo:null,ultimo:null};
+  vinculo:null,ultimo:null,enviando:false};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const esperaMs=ms=>new Promise(r=>setTimeout(r,ms));
 const $=id=>document.getElementById(id);
+const anuncia=t=>{$('anuncio').textContent='';setTimeout(()=>{$('anuncio').textContent=t;},50);};
+if(DEMO)$('faixaDemo').classList.remove('oculta');
 
+/* ========== armazenamento no aparelho (IndexedDB) ==========
+   rascunho: o apontamento em andamento (sobrevive se o celular fechar a página ao abrir a câmera)
+   fila: apontamentos prontos que não saíram por falta de sinal */
+const DB={
+  _db:null,
+  abre(){
+    if(this._db)return Promise.resolve(this._db);
+    return new Promise((ok,falha)=>{
+      try{
+        const r=indexedDB.open('cadastro-inteligente',1);
+        r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('rascunho');d.createObjectStore('fila');};
+        r.onsuccess=()=>{this._db=r.result;ok(this._db);};
+        r.onerror=()=>falha(r.error);
+      }catch(e){falha(e);}
+    });
+  },
+  async op(loja,modo,fn){
+    const d=await this.abre();
+    return new Promise((ok,falha)=>{const t=d.transaction(loja,modo),s=t.objectStore(loja);const r=fn(s);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>falha(t.error);t.onabort=()=>falha(t.error||new Error('abortado'));});
+  },
+  get(l,k){return this.op(l,'readonly',s=>s.get(k)).catch(()=>null);},
+  put(l,k,v){return this.op(l,'readwrite',s=>s.put(v,k)).then(()=>true).catch(()=>false);},
+  /* gravação obrigatória (fila): rejeita se o aparelho não conseguiu guardar */
+  putSeguro(l,k,v){return this.op(l,'readwrite',s=>s.put(v,k));},
+  del(l,k){return this.op(l,'readwrite',s=>s.delete(k)).catch(()=>null);},
+  todos(l){return this.op(l,'readonly',s=>s.getAll()).catch(()=>[]);}
+};
+
+/* ========== navegação (inclui o botão voltar do celular) ========== */
 function irPara(n){
-  for(let i=0;i<=4;i++)$('t'+i).classList.toggle('oculta',i!==n);
+  for(let i=0;i<=5;i++)$('t'+i).classList.toggle('oculta',i!==n);
   ['erro1','erro2','erro3','erro3loc'].forEach(id=>$(id).style.display='none');
+  document.querySelectorAll('.erro-campo').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+  est.tela=n;
   window.scrollTo(0,0);
+  // leva o foco ao título da tela nova (leitor de tela não fica preso num botão escondido)
+  const h=document.querySelector('#t'+n+' h2');if(h)h.focus({preventScroll:true});
   if(n===3&&mapa)setTimeout(()=>{mapa.invalidateSize();},60);
+  if(n===0){atualizaInicio();}
+  salvaRascunho();
 }
+function voltar(){
+  if(!$('visor').classList.contains('oculta')){fechaVisor();return true;}
+  if(est.enviando){anuncia('Aguarde o envio terminar');return true;}
+  switch(est.tela){
+    case 1:voltarInicio();return true;
+    case 2:irPara(1);return true;
+    case 3:irPara(2);return true;
+    case 4:reiniciar();return true;
+    case 5:irPara(0);return true;
+  }
+  return false;
+}
+/* uma entrada extra no histórico segura o botão voltar dentro do app */
+history.replaceState({ci:'base'},'');
+history.pushState({ci:'guarda'},'');
+window.addEventListener('popstate',()=>{
+  if(voltar())history.pushState({ci:'guarda'},'');
+  else history.back();
+});
 
-/* ========== tela 0: módulos ========== */
+/* ========== tela 0: início ========== */
 function cartaoModulo(m,mini){
   const d=MOD[m],estilo='style="--c:'+d.c+';--c-bg:'+d.cbg+'"';
   if(mini)return '<button class="mini" '+estilo+' onclick="mesmoImovel(\''+m+'\')"><span class="icone">'+SVG[m]+'</span>'+esc(d.nome)+'</button>';
-  return '<button class="modulo" '+estilo+' onclick="escolheModulo(\''+m+'\')"><span class="icone">'+SVG[m]+'</span><span><b>'+esc(d.nome)+'</b><span class="d">'+esc(d.desc)+'</span></span><span class="seta">›</span></button>';
+  return '<button class="modulo" '+estilo+' onclick="escolheModulo(\''+m+'\')"><span class="icone">'+SVG[m]+'</span><span><b>'+esc(d.nome)+'</b><span class="d">'+esc(d.desc)+'</span></span><span class="seta" aria-hidden="true">›</span></button>';
 }
 $('listaModulos').innerHTML=ORDEM.map(m=>cartaoModulo(m)).join('');
 
-function escolheModulo(m){
-  est.mod=m;est.resp={};est.fotos={};est.protoAtual=null;est.avisoIdealOk=false;
-  if(est.ultimo&&est.vinculo)est.resp.hidroNum=est.ultimo.hidroNum||'';
+async function atualizaInicio(){
+  const meus=lerMeus();
+  $('btnMeus').textContent='Meus apontamentos'+(meus.length?' ('+meus.length+')':'');
+  const r=await DB.get('rascunho','atual');
+  // rascunho vencido (mais de 3 dias) é apagado de fato, não só escondido
+  if(r&&(!MOD[r.mod]||!ORDEM.includes(r.mod)||Date.now()-r.ts>=3*24*3600e3))await apagaRascunho();
+  const valido=r&&r.mod&&MOD[r.mod]&&ORDEM.includes(r.mod)&&Date.now()-r.ts<3*24*3600e3&&!est.mod;
+  est.temRascunho=!!valido;
+  $('retomar').classList.toggle('oculta',!valido);
+  $('vincInicio').classList.toggle('oculta',!est.vinculo);
+  if(est.vinculo)$('vincInicioTxt').textContent='O próximo apontamento vai junto com o protocolo '+est.vinculo+', com o mesmo local.';
+  if(valido){
+    const nf=Object.keys(r.fotos||{}).length;
+    $('retomarTxt').textContent=MOD[r.mod].nome+(nf?' · '+nf+' foto'+(nf>1?'s':''):'')+' · começado '+quandoTxt(new Date(r.ts))+'.';
+  }
+  atualizaFilaAviso();
+}
+function quandoTxt(d){
+  const hoje=new Date(),h=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  return d.toDateString()===hoje.toDateString()?'hoje às '+h:d.toLocaleDateString('pt-BR')+' às '+h;
+}
+
+function aplicaModulo(m){
+  est.mod=m;
   $('tela').dataset.mod=m;
   const d=MOD[m];
   $('hdMod').textContent=d.nome;$('hdMod').classList.remove('oculta');
   $('invTitulo').textContent=d.titulo;$('invAjuda').textContent=d.ajuda;
-  $('obs').value='';$('obs').placeholder=d.obs;
+  $('obs').placeholder=d.obs;
   $('fotosTitulo').textContent=d.fotosTitulo;
   $('localTitulo').innerHTML='Confirme o local <span class="junto">'+esc(d.onde)+'</span>';
   $('localAjuda').textContent='Confira se o pino está sobre '+d.sobre+'. Se o GPS errar por alguns metros, arraste o pino.';
   ['vinc1','vinc3'].forEach(id=>{
     $(id).classList.toggle('oculta',!est.vinculo);
-    $(id).innerHTML=est.vinculo?'🔗 <span>Mesmo imóvel do protocolo <b>'+esc(est.vinculo)+'</b></span>':'';
+    $(id).innerHTML=est.vinculo?'<span aria-hidden="true">🔗</span> <span>Mesmo imóvel do protocolo <b>'+esc(est.vinculo)+'</b></span>':'';
   });
   montaInvestigacao();
   montaFotos();
   atualizaObs();
+}
+function escolheModulo(m){
+  // há um apontamento começado: não apaga sem perguntar (pode ter fotos tiradas dentro do imóvel)
+  if(est.temRascunho&&!confirm('Você tem um apontamento começado e ainda não enviado. Começar outro apaga o começado.\n\nApagar e começar outro?'))return;
+  if(est.temRascunho){est.temRascunho=false;apagaRascunho();}
+  est.resp={};est.fotos={};est.avisoIdealOk=false;est.iniciadoEm=Date.now();
+  // o protocolo nasce aqui e nunca muda: é o que o técnico anota e o que o fluxo usa para não gravar duas vezes
+  est.protoAtual=novoProtocolo(MOD[m].prefixo);
+  // atalho "mesmo imóvel": o número do hidrômetro já lido segue para o novo módulo
+  if(est.vinculo&&est.ultimo&&est.ultimo.hidroNum){
+    est.resp.hidroNum=est.ultimo.hidroNum;
+    if(m==='obra')est.resp.hidro='sim';
+    if(m==='fonte')est.resp.temHidro='Sim';
+    if(m==='economias')est.resp.qtdHidro='1';
+  }
+  if(!est.vinculo){$('numImovel').value='';$('complemento').value='';est.semNum=false;atualizaSemNum();}
+  $('obs').value='';
+  aplicaModulo(m);
   irPara(1);
   // o GPS liga já na escolha, para as fotos saírem com a posição no carimbo
   if(!est.gpsPedido){est.gpsPedido=true;setTimeout(()=>pedirGps(true),300);}
 }
 function voltarInicio(){
+  est.mod=null;
   $('tela').removeAttribute('data-mod');$('hdMod').classList.add('oculta');
   irPara(0);
+}
+
+/* ========== rascunho ========== */
+let rascTimer=null;
+/* agora=true grava na hora: usado antes de abrir a câmera e ao receber a foto,
+   porque o Android pode fechar a página nesse intervalo */
+function salvaRascunho(agora){
+  clearTimeout(rascTimer);
+  const grava=()=>{
+    if(!est.mod||est.tela<1||est.tela>3||est.enviando)return Promise.resolve();
+    return DB.put('rascunho','atual',{ts:Date.now(),tela:est.tela,mod:est.mod,resp:est.resp,fotos:est.fotos,obs:$('obs').value,
+      vinculo:est.vinculo,ultimo:est.ultimo,protoAtual:est.protoAtual,iniciadoEm:est.iniciadoEm,
+      num:{n:$('numImovel').value,c:$('complemento').value,sem:!!est.semNum},
+      loc:{lat:est.lat,lon:est.lon,gpsOk:est.gpsOk,fixManual:est.fixManual,gpsLat:est.gpsLat,gpsLon:est.gpsLon,gpsPrec:est.gpsPrec,endereco:est.endereco,municipio:est.municipio}});
+  };
+  if(agora)return grava();
+  rascTimer=setTimeout(grava,400);
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')salvaRascunho(true);});
+function apagaRascunho(){clearTimeout(rascTimer);return DB.del('rascunho','atual');}
+async function retomar(){
+  const r=await DB.get('rascunho','atual');
+  if(!r||!MOD[r.mod]){descartarRascunho();return;}
+  est.temRascunho=false;
+  est.resp=r.resp||{};est.fotos=r.fotos||{};est.vinculo=r.vinculo||null;est.ultimo=r.ultimo||null;est.avisoIdealOk=false;
+  est.protoAtual=r.protoAtual||novoProtocolo(MOD[r.mod].prefixo);est.iniciadoEm=r.iniciadoEm||r.ts;
+  const nn=r.num||{};$('numImovel').value=nn.n||'';$('complemento').value=nn.c||'';est.semNum=!!nn.sem;atualizaSemNum();
+  const l=r.loc||{};
+  Object.assign(est,{lat:l.lat??est.lat,lon:l.lon??est.lon,gpsOk:!!l.gpsOk,fixManual:!!l.fixManual,gpsLat:l.gpsLat??null,gpsLon:l.gpsLon??null,gpsPrec:l.gpsPrec??null,endereco:l.endereco||'',municipio:l.municipio||''});
+  $('obs').value=r.obs||'';
+  aplicaModulo(r.mod);
+  if(est.gpsOk){
+    if(pino)pino.setLatLng([est.lat,est.lon]);
+    if(mapa)mapa.setView([est.lat,est.lon],18);
+    resolverUN();atualizaEndereco();
+    est.gpsPedido=true;
+  }else if(!est.gpsPedido){est.gpsPedido=true;setTimeout(()=>pedirGps(true),300);}
+  irPara(Math.min(3,Math.max(1,r.tela||1)));
+  anuncia('Apontamento retomado');
+}
+async function descartarRascunho(perguntar){
+  if(perguntar&&!confirm('Apagar o apontamento começado e as fotos dele? Não dá para desfazer.'))return;
+  await apagaRascunho();est.temRascunho=false;$('retomar').classList.add('oculta');
+  if(perguntar)anuncia('Apontamento começado apagado');
 }
 
 /* ========== tela 1: investigação ========== */
 const normOp=o=>typeof o==='string'?{v:o,r:o}:o;
 function htmlSecao(s){
-  const cab='<h3 class="secao" id="h_'+s.id+'"'+(s.tipo==='hidro'?' style="margin:0"':'')+'>'+esc(s.titulo)+(s.opc?' <span class="opc">'+esc(s.opc)+'</span>':'')+' <span class="feito">✓</span></h3>';
+  const cab='<h3 class="secao" id="h_'+s.id+'"'+(s.tipo==='hidro'?' style="margin:0"':'')+'>'+esc(s.titulo)+(s.opc?' <span class="opc">'+esc(s.opc)+'</span>':'')+' <span class="feito" aria-hidden="true">✓</span></h3>';
   const dica=s.dica?'<p class="ajuda" style="font-size:14px;margin-top:-4px">'+esc(s.dica)+'</p>':'';
+  const grupo=(cls,html)=>'<div class="'+cls+'" data-sec="'+s.id+'" role="group" aria-labelledby="h_'+s.id+'">'+html+'</div>';
   let corpo='';
   if(s.tipo==='cartoes'){
-    corpo='<div class="cartoes2" data-sec="'+s.id+'">'+s.ops.map(o=>'<button class="cartao" data-v="'+esc(o[0])+'"><span class="icone">'+SVG[o[1]]+'</span><b>'+esc(o[0])+'</b></button>').join('')+'</div>';
+    corpo=grupo('cartoes2',s.ops.map(o=>'<button class="cartao" aria-pressed="false" data-v="'+esc(o[0])+'"><span class="icone">'+SVG[o[1]]+'</span><b>'+esc(o[0])+'</b></button>').join(''));
   }else if(s.tipo==='grade'||s.tipo==='multi'){
-    corpo='<div class="grade2" data-sec="'+s.id+'">'+s.ops.map(normOp).map(o=>'<button class="opcao'+(o.larga?' larga':'')+'" data-v="'+esc(o.v)+'">'+esc(o.r)+'</button>').join('')+'</div>';
+    const ops=s.ops.map(normOp);
+    // número ímpar de opções: a última ocupa a linha inteira, para a grade fechar alinhada
+    if(ops.length%2===1)ops[ops.length-1]=Object.assign({},ops[ops.length-1],{larga:true});
+    corpo=grupo('grade2',ops.map(o=>'<button class="opcao'+(o.larga?' larga':'')+'" aria-pressed="false" data-v="'+esc(o.v)+'">'+esc(o.r)+'</button>').join(''));
   }else if(s.tipo==='hidro'){
-    return '<section class="sec hidro-caixa" id="sec_'+s.id+'">'+cab+'<div class="grade2" data-sec="'+s.id+'"><button class="opcao" data-v="sim">Sim</button><button class="opcao" data-v="não">Não</button></div>'+
+    return '<section class="sec hidro-caixa" id="sec_'+s.id+'">'+cab+grupo('grade2','<button class="opcao" aria-pressed="false" data-v="sim">Sim</button><button class="opcao" aria-pressed="false" data-v="não">Não</button>')+
       '<div id="hidroNumCaixa" class="oculta"><label for="hidroNum" style="font-size:15px">Número do hidrômetro (se deu para ler)</label>'+inputHidro()+
-      '<p class="ajuda" style="font-size:13.5px;margin-top:6px">A foto já ajuda; o número torna a busca do PDE imediata.</p></div></section>';
+      '<p class="ajuda" style="font-size:13.5px;margin-top:6px">A foto já ajuda; o número torna a busca no cadastro imediata.</p></div></section>';
   }else if(s.tipo==='num'){
-    corpo=inputHidro();
+    corpo=inputHidro(s.id);
   }
   return '<section class="sec" id="sec_'+s.id+'">'+cab+dica+corpo+'</section>';
 }
-function inputHidro(){
-  return '<input type="text" id="hidroNum" placeholder="Ex.: A23B456789" autocapitalize="characters" value="'+esc(est.resp.hidroNum||'')+'">';
+function inputHidro(idSec){
+  return '<input type="text" id="hidroNum" placeholder="Ex.: A23B456789" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="40"'+(idSec?' aria-labelledby="h_'+idSec+'"':'')+' value="'+esc(est.resp.hidroNum||'')+'">';
 }
 function montaInvestigacao(){
   const d=MOD[est.mod];
   $('invCorpo').innerHTML=(d.aviso?'<div class="aviso">⚠️ <span>'+d.aviso+'</span></div>':'')+d.secoes.map(htmlSecao).join('');
   const hn=$('hidroNum');
-  if(hn)hn.addEventListener('input',()=>{hn.value=hn.value.toUpperCase();est.resp.hidroNum=hn.value;marcaOk();});
+  if(hn)hn.addEventListener('input',()=>{hn.value=hn.value.toUpperCase();est.resp.hidroNum=hn.value;marcaOk();salvaRascunho();});
   atualizaInvestigacao();
 }
 $('invCorpo').addEventListener('click',ev=>{
@@ -453,12 +700,17 @@ $('invCorpo').addEventListener('click',ev=>{
     else{
       lista.push(v);
       // sem hidrômetro não combina com defeitos do próprio hidrômetro
+      const antes=lista.slice();
       if(v==='Sem hidrômetro')lista=lista.filter(x=>!ACHADOS_HIDRO.includes(x));
       if(ACHADOS_HIDRO.includes(v))lista=lista.filter(x=>x!=='Sem hidrômetro');
+      const saiu=antes.filter(x=>!lista.includes(x));
+      if(saiu.length)anuncia('Desmarcado: '+saiu.join(', ')+'. Não combina com '+v+'.');
     }
     est.resp[id]=lista;
   }else est.resp[id]=v;
+  $('erro1').style.display='none';
   atualizaInvestigacao();
+  salvaRascunho();
 });
 function atualizaInvestigacao(){
   const d=MOD[est.mod],e=est.resp;
@@ -468,8 +720,8 @@ function atualizaInvestigacao(){
     if(!vis&&s.tipo!=='num')delete e[s.id];
     const g=document.querySelector('[data-sec="'+s.id+'"]');
     if(g)g.querySelectorAll('button[data-v]').forEach(b=>{
-      const v=b.dataset.v;
-      b.classList.toggle('sel',s.tipo==='multi'?(e[s.id]||[]).includes(v):e[s.id]===v);
+      const v=b.dataset.v,sel=s.tipo==='multi'?(e[s.id]||[]).includes(v):e[s.id]===v;
+      b.classList.toggle('sel',sel);b.setAttribute('aria-pressed',sel?'true':'false');
     });
   });
   const hc=$('hidroNumCaixa');if(hc)hc.classList.toggle('oculta',e.hidro!=='sim');
@@ -485,13 +737,14 @@ function marcaOk(){
 }
 function atualizaObs(){
   const d=MOD[est.mod],obrig=d.obsObrig&&d.obsObrig(est.resp);
-  $('obsRotulo').innerHTML=obrig?'Descreva o que você viu <span style="color:var(--mod);font-weight:600">(obrigatório)</span>':'Observação <span style="color:var(--sutil);font-weight:500">(opcional)</span>';
+  $('obsRotulo').innerHTML=obrig?'Descreva o que você viu <span style="color:var(--mod-ink);font-weight:600">(obrigatório)</span>':'Observação <span style="color:var(--sutil);font-weight:500">(opcional)</span>';
 }
+$('obs').addEventListener('input',salvaRascunho);
 function depoisInvestigacao(){
   const d=MOD[est.mod],e=est.resp;
   const falta=d.secoes.some(s=>s.obrig&&(!s.mostra||s.mostra(e))&&(Array.isArray(e[s.id])?!e[s.id].length:!e[s.id]));
   const er=$('erro1');
-  if(falta){er.textContent=d.erro;er.style.display='block';return;}
+  if(falta){er.textContent=d.erro;er.style.display='block';er.scrollIntoView({block:'center',behavior:'smooth'});return;}
   if(d.obsObrig&&d.obsObrig(e)&&limpa($('obs').value).length<5){er.textContent='Como marcou "Outra irregularidade", descreva em poucas palavras o que viu.';er.style.display='block';$('obs').focus();return;}
   montaFotos();
   irPara(2);
@@ -505,12 +758,14 @@ function slotsAtuais(){
   return out;
 }
 function htmlSlotVazio(s,emGrupo){
-  return '<span class="cam">'+(s.ic||'📷')+'</span><span>'+(emGrupo?esc(s.txt)+(s.nivel==='obrig'?'':'<i>'+NIVEL[s.nivel]+'</i>'):'Tirar foto')+'</span>';
+  return '<span class="cam" aria-hidden="true">'+(s.ic||'📷')+'</span><span>'+(emGrupo?esc(s.txt)+(s.nivel==='obrig'?'':'<i>'+NIVEL[s.nivel]+'</i>'):'Tirar foto')+'</span>';
 }
 function htmlSlot(s,emGrupo){
-  const f=est.fotos[s.id];
-  const dentro=f?'<img src="'+f.url+'" alt="'+esc(s.rot)+'"><button class="rm" data-rm="'+s.id+'" aria-label="Apagar foto">✕</button>':htmlSlotVazio(s,emGrupo);
-  return '<div class="foto-slot'+(s.nivel==='obrig'?' obrig':'')+'" id="slot_'+s.id+'" data-slot="'+s.id+'" role="button" tabindex="0">'+dentro+'</div>';
+  const f=est.fotos[s.id],proc=est.processando===s.id;
+  const dentro=f?'<img src="'+esc(f.url)+'" alt="">':htmlSlotVazio(s,emGrupo)+(proc?'<span class="proc">Preparando…</span>':'');
+  // o botão de apagar fica ao lado do slot (não dentro), para o leitor de tela alcançar os dois
+  const rm=f?'<button class="rm" data-rm="'+s.id+'" aria-label="Apagar foto: '+esc(s.rot)+'">✕</button>':'';
+  return '<div class="foto-caixa"><div class="foto-slot'+(s.nivel==='obrig'?' obrig':'')+'" id="slot_'+s.id+'" data-slot="'+s.id+'" role="button" tabindex="0" aria-label="'+esc((f?'Ver foto: ':'Tirar foto: ')+s.rot+' ('+NIVEL[s.nivel]+')')+'">'+dentro+'</div>'+rm+'</div>';
 }
 function montaFotos(){
   const lista=MOD[est.mod].fotos(est.resp);
@@ -521,36 +776,49 @@ function montaFotos(){
   const bsp=$('btnSemPerto');
   if(est.mod==='fraude'){
     bsp.classList.remove('oculta');
-    bsp.textContent=est.resp.semPerto?'✓ Anotado: não foi seguro fotografar de perto. Toque para desfazer.':'Não deu para fotografar de perto com segurança';
+    bsp.textContent=est.resp.semPerto?'Anotado: não foi seguro chegar perto. Toque para desfazer.':'Não é seguro chegar perto? Toque aqui';
+    bsp.setAttribute('aria-pressed',est.resp.semPerto?'true':'false');
   }else bsp.classList.add('oculta');
   resetAviso();
 }
-function alternaSemPerto(){est.resp.semPerto=!est.resp.semPerto;montaFotos();}
+function alternaSemPerto(){est.resp.semPerto=!est.resp.semPerto;montaFotos();salvaRascunho();}
 $('fotosCorpo').addEventListener('click',ev=>{
   const rm=ev.target.closest('[data-rm]');
-  if(rm){ev.stopPropagation();delete est.fotos[rm.dataset.rm];montaFotos();return;}
+  if(rm){
+    ev.stopPropagation();
+    const s=slotsAtuais().find(x=>x.id===rm.dataset.rm);
+    if(!confirm('Apagar a foto "'+(s?s.rot:'')+'"?'))return;
+    delete est.fotos[rm.dataset.rm];montaFotos();salvaRascunho(true);anuncia('Foto apagada');return;
+  }
   const sl=ev.target.closest('[data-slot]');if(sl)abrirCamera(sl.dataset.slot);
 });
 $('fotosCorpo').addEventListener('keydown',ev=>{
   const sl=ev.target.closest('[data-slot]');
-  if(sl&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();abrirCamera(sl.dataset.slot);}
+  if(sl&&ev.target===sl&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();abrirCamera(sl.dataset.slot);}
 });
 function resetAviso(){
   est.avisoIdealOk=false;
   $('avisoFoto').classList.add('oculta');
-  $('btnFotos').textContent='Continuar ›';
+  $('btnFotos').firstElementChild.textContent='Continuar ›';
   $('erro2').style.display='none';
 }
+/* nomes entre aspas, para "Ligação e tubulação" e "Fachada" não se misturarem com o "e" da lista */
+function listaNomes(l){l=l.map(x=>'“'+x+'”');return l.length<2?l[0]:l.slice(0,-1).join(', ')+' e '+l[l.length-1];}
 function depoisFotos(){
   const slots=slotsAtuais();
   const faltaObrig=slots.filter(s=>s.nivel==='obrig'&&!est.fotos[s.id]);
-  if(faltaObrig.length){$('erro2').textContent='Tire a foto: '+faltaObrig.map(s=>s.rot).join(', ')+'.';$('erro2').style.display='block';return;}
+  if(faltaObrig.length){
+    let t='Tire a foto: '+listaNomes(faltaObrig.map(s=>s.rot))+'.';
+    if(est.mod==='fraude'&&!est.resp.semPerto)t+=' Se não for seguro chegar perto, toque em “Não é seguro chegar perto?”.';
+    $('erro2').textContent=t;$('erro2').style.display='block';return;
+  }
   const faltaIdeal=slots.filter(s=>s.nivel==='ideal'&&!est.fotos[s.id]);
   if(faltaIdeal.length&&!est.avisoIdealOk){
     est.avisoIdealOk=true;
-    $('avisoFotoTxt').textContent='Faltou: '+faltaIdeal.map(s=>s.rot).join(', ')+'. Se der, tire. Ela ajuda muito a investigação. Ou toque de novo em Continuar.';
+    const uma=faltaIdeal.length===1;
+    $('avisoFotoTxt').textContent='Faltou: '+listaNomes(faltaIdeal.map(s=>s.rot))+'. Se der, tire. '+(uma?'Ela ajuda':'Elas ajudam')+' muito na análise. Ou toque de novo em Continuar.';
     $('avisoFoto').classList.remove('oculta');
-    $('btnFotos').textContent='Continuar mesmo assim ›';
+    $('btnFotos').firstElementChild.textContent='Continuar sem '+(uma?'ela':'elas')+' ›';
     return;
   }
   irPara(3);
@@ -561,42 +829,79 @@ function verFoto(url){
   v.querySelector('.dica').textContent='A data, a hora e a posição ficam gravadas na parte de baixo da foto';
   v.classList.remove('oculta');
 }
+function fechaVisor(){$('visor').classList.add('oculta');}
+/* atualiza a posição a cada foto (sem mexer no pino), para o carimbo sair com onde a foto foi tirada */
+function atualizaGpsFoto(){
+  if(!navigator.geolocation)return;
+  navigator.geolocation.getCurrentPosition(p=>{
+    est.gpsLat=p.coords.latitude;est.gpsLon=p.coords.longitude;est.gpsPrec=Math.round(p.coords.accuracy);
+    if(!est.gpsOk){
+      if(pino)pino.setLatLng([est.gpsLat,est.gpsLon]);
+      if(mapa)mapa.setView([est.gpsLat,est.gpsLon],18);
+      fixaLocal(est.gpsLat,est.gpsLon,false);
+    }
+  },()=>{},{enableHighAccuracy:true,maximumAge:10000,timeout:15000});
+}
 function abrirCamera(id){
   if(est.fotos[id]){verFoto(est.fotos[id].url);return;}
   if(Date.now()<est.ocupadoAte)return;
   est.slot=id;
+  salvaRascunho(true);
   $('cam').click();
+  atualizaGpsFoto();
 }
-$('cam').addEventListener('change',e=>{
+/* lê a foto já reduzida quando o navegador permite: câmeras de 48 MP ou mais derrubam a página em celular simples */
+async function carregaReduzida(f,max){
+  if(window.createImageBitmap){
+    try{
+      const b0=await createImageBitmap(f);
+      const k=Math.min(1,max/Math.max(b0.width,b0.height));
+      if(k>=1)return b0;
+      const w=Math.round(b0.width*k),h=Math.round(b0.height*k);b0.close&&b0.close();
+      return await createImageBitmap(f,{resizeWidth:w,resizeHeight:h,resizeQuality:'high'});
+    }catch(e){}
+  }
+  return new Promise((ok,falha)=>{const img=new Image();img.onload=()=>ok(img);img.onerror=falha;img.src=URL.createObjectURL(f);});
+}
+$('cam').addEventListener('change',async e=>{
   const f=e.target.files[0];
   e.target.value='';
   if(!f)return;
   est.ocupadoAte=Date.now()+9000;
   const slotFoto=est.slot,quandoFoto=new Date(),modFoto=est.mod;
-  const img=new Image();
-  img.onload=()=>{
-    const max=1280,esc0=Math.min(1,max/Math.max(img.width,img.height));
+  // foto antiga (da galeria): o carimbo avisa, para não passar por foto tirada agora
+  const idadeS=f.lastModified?Math.round((quandoFoto.getTime()-f.lastModified)/1000):0;
+  const importada=idadeS>180;
+  est.processando=slotFoto;montaFotos();
+  let img;
+  try{img=await carregaReduzida(f,1024);}catch(err){
+    est.ocupadoAte=0;est.processando=null;montaFotos();$('erro2').textContent='Não foi possível abrir essa foto. Tente de novo.';$('erro2').style.display='block';return;
+  }
+  {
+    const iw=img.width,ih=img.height,esc0=Math.min(1,1024/Math.max(iw,ih));
     const c=document.createElement('canvas');
-    c.width=Math.round(img.width*esc0);c.height=Math.round(img.height*esc0);
+    c.width=Math.round(iw*esc0);c.height=Math.round(ih*esc0);
     const g=c.getContext('2d');
     g.drawImage(img,0,0,c.width,c.height);
-    const fh=Math.max(22,Math.round(Math.min(c.width,c.height)*0.045));
-    const linhas=[quandoFoto.toLocaleDateString('pt-BR')+'  '+quandoFoto.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})];
-    if(est.gpsLat!=null)linhas.push('GPS '+est.gpsLat.toFixed(5)+', '+est.gpsLon.toFixed(5));
+    if(img.close)img.close();else if(img.src)URL.revokeObjectURL(img.src);
+    const fh=Math.max(18,Math.round(Math.min(c.width,c.height)*0.042));
+    const linhas=[quandoFoto.toLocaleDateString('pt-BR')+'  '+quandoFoto.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'  ·  '+MOD[modFoto].nome];
+    if(importada)linhas[0]='FOTO IMPORTADA  ·  tirada em '+new Date(f.lastModified).toLocaleDateString('pt-BR')+' '+new Date(f.lastModified).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    if(est.gpsLat!=null)linhas.push((importada?'GPS ao importar ':'GPS ')+est.gpsLat.toFixed(5)+', '+est.gpsLon.toFixed(5)+(est.gpsPrec!=null?'  ±'+est.gpsPrec+' m':''));
     const barra=fh*(linhas.length+0.9);
     g.fillStyle='rgba(11,31,51,0.78)';
     g.fillRect(0,c.height-barra,c.width,barra);
     g.fillStyle='#fff';
     g.font='700 '+fh+'px system-ui,sans-serif';
     linhas.forEach((l,i)=>g.fillText(l,fh*0.6,c.height-barra+fh*(i+1.15)));
-    URL.revokeObjectURL(img.src);
-    est.ocupadoAte=0;
-    if(modFoto!==est.mod)return;
-    est.fotos[slotFoto]={url:c.toDataURL('image/jpeg',0.82),quando:quandoFoto};
+    est.ocupadoAte=0;est.processando=null;
+    if(modFoto!==est.mod){return;}
+    est.fotos[slotFoto]={url:c.toDataURL('image/jpeg',0.78),quando:quandoFoto.getTime(),lat:est.gpsLat,lon:est.gpsLon,prec:est.gpsPrec,
+      origem:importada?'galeria':'camera',capturadaEm:f.lastModified||null};
     montaFotos();
-  };
-  img.onerror=()=>{URL.revokeObjectURL(img.src);est.ocupadoAte=0;};
-  img.src=URL.createObjectURL(f);
+    salvaRascunho(true);
+    anuncia(importada?'Foto registrada como importada':'Foto registrada');
+  }
 });
 
 /* ========== mapa e localização (base comprovada do Eu vi um Vazamento) ========== */
@@ -621,7 +926,7 @@ function resolverUN(){
   atualizaDestino();
 }
 function atualizaDestino(){
-  const d=$('destinoUN'),s=d.querySelector('span');
+  const s=$('destinoTxt');
   let onde='';
   if(est.un)onde=' <span class="chip-un">UN '+esc(est.un.nome)+(est.municipio?' · '+esc(est.municipio):'')+'</span>';
   else if(est.municipio)onde=' <span class="chip-un pend">'+esc(est.municipio)+' · UN a confirmar</span>';
@@ -632,9 +937,9 @@ atualizaDestino();
 /* se o Leaflet não carregar (sem sinal), o app segue funcionando só com GPS */
 let mapa=null,pino=null;
 if(typeof L!=='undefined'){
-  mapa=L.map('mapa',{zoomControl:false}).setView([est.lat,est.lon],17);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Mapa © Esri | Endereços © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mapa);
-  pino=L.marker([est.lat,est.lon],{draggable:true}).addTo(mapa);
+  mapa=L.map('mapa',{zoomControl:true}).setView([est.lat,est.lon],17);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,crossOrigin:true,attribution:'Mapa © Esri | Endereços © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mapa);
+  pino=L.marker([est.lat,est.lon],{draggable:true,keyboard:true,title:'Local do apontamento'}).addTo(mapa);
   pino.on('dragend',()=>{const p=pino.getLatLng();fixaLocal(p.lat,p.lng,true);});
   mapa.on('click',e=>{pino.setLatLng(e.latlng);fixaLocal(e.latlng.lat,e.latlng.lng,true);});
 }else{
@@ -657,16 +962,20 @@ function fixaLocal(lat,lon,manual){
     est.municipio=e?e.municipio||'':'';
     resolverUN();
     atualizaEndereco();
+    salvaRascunho();
   },350);
 }
 function atualizaEndereco(msg){
   const un=est.un?' <span class="chip-un">UN '+esc(est.un.nome)+'</span>':(est.municipio?' <span class="chip-un pend">UN a confirmar</span>':'');
-  $('endTxt').innerHTML=(msg?msg:(est.endereco?'<b>'+esc(est.endereco)+'</b>':'Arraste o pino até o local ou toque no mapa'))+(msg?'':un);
+  let txt=msg;
+  if(!txt)txt=est.endereco?'<b>'+esc(est.endereco)+'</b>':(est.gpsOk?'Local marcado ('+est.lat.toFixed(5)+', '+est.lon.toFixed(5)+'). Sem sinal para achar o endereço agora; ele é completado depois.':'Arraste o pino até o local ou toque no mapa');
+  $('endTxt').innerHTML=txt+(msg?'':un);
 }
 
 let nomiProx=0;
 async function vezNominatim(){const agora=Date.now(),espera=Math.max(0,nomiProx-agora);nomiProx=Math.max(agora,nomiProx)+1100;if(espera)await esperaMs(espera);}
 async function geoReversa(lat,lon){
+  if(navigator.onLine===false)return null;
   try{
     await vezNominatim();
     const r=await fetch('https://nominatim.openstreetmap.org/reverse?lat='+lat+'&lon='+lon+'&format=jsonv2&accept-language=pt-BR&zoom=17');
@@ -692,10 +1001,11 @@ async function geoReversa(lat,lon){
 const UA=navigator.userAgent;
 const emOutroApp=/; wv\)|FBAN|FBAV|Instagram|Line\/|WhatsApp/i.test(UA)||(/iPhone|iPad/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\//.test(UA));
 const navNome=/CriOS|Chrome/.test(UA)?'Chrome':(/Safari/.test(UA)?'Safari':'outro');
+const instalado=()=>window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let diagPerm='?',diagErro='nenhum';
 async function diag(fase){
   try{if(navigator.permissions&&navigator.permissions.query)diagPerm=(await navigator.permissions.query({name:'geolocation'})).state;}catch(e){}
-  $('diag').textContent='info técnica: '+fase+' · https '+(window.isSecureContext?'sim':'não')+' · permissão '+diagPerm+' · '+navNome+(emOutroApp?' (dentro de outro app)':'')+' · erro '+diagErro;
+  est.diagGps=fase+' · https '+(window.isSecureContext?'sim':'não')+' · permissão '+diagPerm+' · '+navNome+(emOutroApp?' (dentro de outro app)':'')+' · erro '+diagErro;
 }
 function pedirGps(automatico){
   if(!navigator.geolocation){
@@ -710,7 +1020,7 @@ function pedirGps(automatico){
   diag('pedindo');
   const achou=p=>{
     diagErro='nenhum';diag('achou');
-    est.gpsLat=p.coords.latitude;est.gpsLon=p.coords.longitude;
+    est.gpsLat=p.coords.latitude;est.gpsLon=p.coords.longitude;est.gpsPrec=Math.round(p.coords.accuracy);
     if(pino)pino.setLatLng([p.coords.latitude,p.coords.longitude]);
     if(mapa)mapa.setView([p.coords.latitude,p.coords.longitude],18);
     fixaLocal(p.coords.latitude,p.coords.longitude,false);
@@ -718,10 +1028,11 @@ function pedirGps(automatico){
   const falhou=err=>{
     const code=err&&err.code;
     diagErro=code===1?'1 (bloqueado)':code===2?'2 (sem sinal)':code===3?'3 (tempo)':'?';diag('falhou');
+    if(est.gpsOk&&automatico){atualizaEndereco();return;}
     if(!window.isSecureContext){
       atualizaEndereco('Nesta versão local o GPS não funciona (ele só liga com o app publicado na internet). Toque no mapa e arraste o pino para marcar o local.');
     }else if(code===1){
-      atualizaEndereco('Seu celular bloqueou a localização para este site. Toque no cadeado ao lado do endereço do site e libere a Localização. Ou toque no mapa para marcar o local.');
+      atualizaEndereco(instalado()?'Seu celular bloqueou a localização para o app. Abra Configurações, Apps, Cadastro, Permissões, Localização e escolha Permitir. Ou toque no mapa para marcar o local.':'Seu celular bloqueou a localização para este site. Toque no cadeado ao lado do endereço do site e libere a Localização. Ou toque no mapa para marcar o local.');
     }else if(code===2){
       atualizaEndereco('Não encontramos sinal de GPS. Confira se a localização do celular está ligada ou toque no mapa para marcar o local.');
     }else{
@@ -737,8 +1048,8 @@ function pedirGps(automatico){
 }
 
 /* ========== identificação lembrada ========== */
-function salvaRegistro(nome,fone,unidade){
-  try{localStorage.setItem('ci_registro',JSON.stringify({nome,fone,unidade}));}catch(e){}
+function salvaRegistro(){
+  try{localStorage.setItem('ci_registro',JSON.stringify({nome:$('nome').value,fone:$('fone').value,unidade:$('unidade').value}));}catch(e){}
 }
 (function carregaRegistro(){
   try{
@@ -747,13 +1058,67 @@ function salvaRegistro(nome,fone,unidade){
     $('nome').value=r.nome||'';$('fone').value=r.fone||'';$('unidade').value=r.unidade||'';
   }catch(e){}
 })();
+['nome','fone','unidade'].forEach(id=>$(id).addEventListener('input',()=>{
+  if(id==='unidade')$('unidade').value=$('unidade').value.toUpperCase();
+  $('erro3').style.display='none';limpaErroCampo(id);salvaRegistro();
+}));
+function limpaErroCampo(id){$(id).removeAttribute('aria-invalid');$('e_'+id).classList.remove('on');}
+/* aparelho da equipe: o próximo técnico não envia com o nome do colega */
+function naoSouEu(){
+  ['nome','fone','unidade'].forEach(id=>{$(id).value='';limpaErroCampo(id);});
+  try{localStorage.removeItem('ci_registro');}catch(e){}
+  $('nome').focus();anuncia('Dados apagados. Preencha com os seus.');
+}
+/* número da fachada: obrigatório, ou "sem número visível" */
+$('numImovel').addEventListener('input',()=>{
+  if($('numImovel').value.trim()&&est.semNum){est.semNum=false;atualizaSemNum();}
+  limpaErroCampo('numImovel');salvaRascunho();
+});
+$('complemento').addEventListener('input',()=>salvaRascunho());
+function alternaSemNum(){
+  est.semNum=!est.semNum;
+  if(est.semNum)$('numImovel').value='';
+  atualizaSemNum();limpaErroCampo('numImovel');salvaRascunho();
+}
+function atualizaSemNum(){
+  $('btnSemNum').setAttribute('aria-pressed',est.semNum?'true':'false');
+  $('btnSemNum').textContent=est.semNum?'✓ Sem número visível':'Sem número visível';
+}
+function numeroTxt(){
+  const n=limpa($('numImovel').value,10),c=limpa($('complemento').value,60);
+  return (n?'nº '+n:(est.semNum?'s/nº':''))+(c?' · '+c:'');
+}
+
+/* ========== meus apontamentos (só neste aparelho) ========== */
+function lerMeus(){try{return JSON.parse(localStorage.getItem('ci_meus'))||[];}catch(e){return [];}}
+function gravaMeus(l){try{localStorage.setItem('ci_meus',JSON.stringify(l.slice(0,40)));}catch(e){}}
+function addMeu(item){const l=lerMeus().filter(x=>x.p!==item.p);l.unshift(item);gravaMeus(l);}
+function marcaMeu(p,patch){const l=lerMeus();const i=l.find(x=>x.p===p);if(i){Object.assign(i,patch);gravaMeus(l);}}
+const ST={ok:'Enviado',fila:'Aguardando sinal',erro:'Não aceito',demo:'Demonstração'};
+function abreMeus(){
+  const l=lerMeus();
+  $('meusLista').innerHTML=l.length?l.map(x=>{
+    const d=MOD[x.m]||MOD.obra,s=ST[x.s]?x.s:'demo';
+    const local=x.m==='fraude'?'endereço não guardado no aparelho (sigilo)':(x.l||'local sem endereço');
+    const acao=s==='erro'?'<button class="btn-mini prim" style="margin-top:8px" onclick="reenviarErros(\''+esc(x.p)+'\')">Tentar de novo</button>':'';
+    return '<div class="meu" style="--c-bg:'+d.cbg+'"><span class="icone">'+(SVG[x.m]||'')+'</span><div><b>'+esc(x.p)+'</b><span class="l">'+esc(d.nome)+' · '+esc(x.q)+'</span><span class="l">'+esc(local)+'</span>'+acao+'</div><span class="st '+s+'">'+ST[s]+'</span></div>';
+  }).join(''):'<div class="vazio">Nenhum apontamento registrado neste aparelho ainda.</div>';
+  irPara(5);
+}
 
 /* ========== envio ========== */
+/* valida campo a campo: a mensagem fica embaixo do campo e o foco vai para o primeiro com problema */
 function validaIdent(){
   const nome=$('nome').value.trim();
   const fone=$('fone').value.trim();
   const unidade=$('unidade').value.trim().toUpperCase().replace(/\s+/g,'');
-  if(nome.split(/\s+/).length<2||fone.replace(/\D/g,'').length<10||unidade.length<2)return null;
+  const ruins=[];
+  if(!$('numImovel').value.trim()&&!est.semNum)ruins.push('numImovel');
+  if(nome.split(/\s+/).length<2)ruins.push('nome');
+  if(fone.replace(/\D/g,'').length<10)ruins.push('fone');
+  if(unidade.length<2)ruins.push('unidade');
+  ruins.forEach(id=>{$(id).setAttribute('aria-invalid','true');$('e_'+id).classList.add('on');});
+  if(ruins.length){$(ruins[0]).focus();return null;}
   return {nome,fone,unidade};
 }
 /* texto livre seguro para o fluxo: sem quebras de linha, aspas duplas ou barras invertidas,
@@ -768,85 +1133,258 @@ function distanciaM(a,b,c,d){
   const x=(c-a)*r,y=(d-b)*r*Math.cos((a+c)/2*r);
   return Math.round(R*Math.sqrt(x*x+y*y));
 }
-function montaPacote(proto,id,quando){
+/* protocolo: sorteio criptográfico de 6 caracteres sem os que se confundem (0 e O, 1 e I).
+   São cerca de 1 bilhão de combinações por módulo e ano, e o formato continua com 15 caracteres. */
+const ALFA='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+function novoProtocolo(prefixo){
+  const v=new Uint8Array(6);crypto.getRandomValues(v);
+  return prefixo+'-'+new Date().getFullYear()+'-'+Array.from(v,b=>ALFA[b&31]).join('');
+}
+function enderecoCompleto(){
+  const n=numeroTxt();
+  return (est.endereco||(est.lat.toFixed(5)+', '+est.lon.toFixed(5)))+(n?' · '+n:'');
+}
+function montaPacote(proto,id,agora){
   const d=MOD[est.mod];
-  const fotosEnvio=slotsAtuais().filter(s=>est.fotos[s.id]).map((s,i)=>({nome:proto+'-'+(i+1)+'.jpg',rotulo:s.rot,conteudo:est.fotos[s.id].url.split(',')[1]}));
+  const fotosEnvio=slotsAtuais().filter(s=>est.fotos[s.id]).map((s,i)=>{
+    const f=est.fotos[s.id];
+    return {nome:proto+'-'+(i+1)+'.jpg',rotulo:s.rot,conteudo:f.url.split(',')[1],lat:f.lat??0,lon:f.lon??0,precisaoM:f.prec??0,
+      origem:f.origem||'camera',capturadaEm:f.capturadaEm?new Date(f.capturadaEm).toISOString():''};
+  });
+  const quando=agora.toLocaleDateString('pt-BR')+' '+agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   return Object.assign({
     app:'cadastro-inteligente',versao:VERSAO,modulo:est.mod,
     protocolo:proto,vinculadoA:est.vinculo||''
   },d.campos(est.resp),{
     observacao:limpa($('obs').value,240),
     local:limpa(est.endereco,250),municipio:limpa(est.municipio,100),
+    numeroImovel:limpa($('numImovel').value,10),semNumero:!!est.semNum,complemento:limpa($('complemento').value,60),
     un:est.un?est.un.nome:'A CONFIRMAR',unFonte:est.un?est.un.fonte:'',gestor:GESTOR,
-    lat:est.lat,lon:est.lon,gpsLat:est.gpsLat,gpsLon:est.gpsLon,
-    distPinoGpsM:est.gpsLat!=null?distanciaM(est.gpsLat,est.gpsLon,est.lat,est.lon):null,
+    // sem GPS os campos numéricos vão como 0 (nunca nulos), para não quebrar o JSON montado no fluxo; localFonte diz de onde veio
+    lat:est.lat,lon:est.lon,gpsLat:est.gpsLat??0,gpsLon:est.gpsLon??0,gpsPrecisaoM:est.gpsPrec??0,
+    distPinoGpsM:est.gpsLat!=null?distanciaM(est.gpsLat,est.gpsLon,est.lat,est.lon):0,
     localFonte:(est.gpsLat==null||est.fixManual)?'pino':'gps',
+    fotosImportadas:fotosEnvio.filter(f=>f.origem==='galeria').length,
     nome:limpa(id.nome,120),telefone:limpa(id.fone,30),unidade:limpa(id.unidade,10),
-    registradoEm:quando,
+    registradoEm:quando,registradoEmISO:agora.toISOString(),
+    iniciadoEmISO:est.iniciadoEm?new Date(est.iniciadoEm).toISOString():'',
+    duracaoS:est.iniciadoEm?Math.round((agora.getTime()-est.iniciadoEm)/1000):0,
+    diagGps:limpa(est.diagGps||'',200),
     fotos:fotosEnvio
   });
 }
+/* envio com progresso; resolve com o status HTTP, rejeita se não houve resposta.
+   Em vez de um prazo fixo para o envio inteiro, desiste só se o envio ficar 40 s parado:
+   com sinal fraco, 5 fotos podem levar mais de 90 s e mesmo assim chegar. */
+function postaFluxo(url,pacote,progresso){
+  return new Promise((ok,falha)=>{
+    const x=new XMLHttpRequest();
+    let parado=null;
+    const vigia=()=>{clearTimeout(parado);parado=setTimeout(()=>x.abort(),40000);};
+    x.open('POST',url);
+    x.setRequestHeader('Content-Type','application/json');
+    x.timeout=300000;
+    x.upload.onprogress=e=>{vigia();if(progresso&&e.lengthComputable)progresso(e.loaded/e.total);};
+    x.upload.onload=vigia;
+    x.onload=()=>{clearTimeout(parado);ok(x.status);};
+    x.onerror=()=>{clearTimeout(parado);falha(new Error('rede'));};
+    x.onabort=()=>{clearTimeout(parado);falha(new Error('parado'));};
+    x.ontimeout=()=>{clearTimeout(parado);falha(new Error('tempo'));};
+    vigia();
+    x.send(JSON.stringify(pacote));
+  });
+}
+/* recusa de verdade é só 4xx (dado inválido). 408 e 429 (tempo e excesso de envios), 5xx e falta de resposta
+   são passageiros: o apontamento vai para a fila e sai sozinho, sempre com o mesmo protocolo */
+const recusou=s=>s!==null&&s>=400&&s<500&&s!==408&&s!==429;
+const aceitou=s=>s!==null&&s>=200&&s<300;
+/* distingue "sem internet" de "internet ok" */
+async function temInternet(){
+  if(navigator.onLine===false)return false;
+  try{const r=await fetch('manifest.webmanifest?ping='+Date.now(),{cache:'no-store'});return r.ok;}catch(e){return false;}
+}
+function progressoBtn(fr){
+  $('barraEnvio').style.width=Math.round(fr*100)+'%';
+  $('btnEnviarTxt').textContent=fr<1?'Enviando fotos… '+Math.round(fr*100)+'%':'Gravando…';
+}
+function resetBtnEnvio(txt){
+  const b=$('btnEnviar');b.disabled=false;$('barraEnvio').style.width='0';$('btnEnviarTxt').textContent=txt||'Enviar apontamento';
+}
+function travaVoltar(sim){document.querySelectorAll('.volta').forEach(b=>{b.disabled=sim;});}
+function mostraErro3(t){$('erro3').textContent=t;$('erro3').style.display='block';$('erro3').scrollIntoView({block:'center',behavior:'smooth'});}
 async function enviar(){
+  if(est.enviando)return;
+  $('erro3').style.display='none';
   const id=validaIdent();
-  if(!id){$('erro3').textContent='Preencha nome, telefone e unidade.';$('erro3').style.display='block';return;}
-  if(!est.gpsOk){$('erro3loc').style.display='block';return;}
-  salvaRegistro(id.nome,id.fone,id.unidade);
-  const btn=$('btnEnviar');
-  btn.disabled=true;btn.textContent='Enviando…';
-  const d=MOD[est.mod],agora=new Date();
-  const quando=agora.toLocaleDateString('pt-BR')+' '+agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  if(!est.protoAtual)est.protoAtual=d.prefixo+'-'+agora.getFullYear()+'-'+String(Math.floor(100000+Math.random()*899999));
+  if(!id){mostraErro3('Confira os campos marcados em vermelho.');return;}
+  if(!est.gpsOk){$('erro3loc').style.display='block';$('mapa').scrollIntoView({block:'center',behavior:'smooth'});return;}
+  salvaRegistro();
+  // tudo o que o envio usa é copiado agora: nada que aconteça na tela durante o envio mexe neste apontamento
+  const mod=est.mod,resp=est.resp,d=MOD[mod],agora=new Date();
+  if(!est.protoAtual)est.protoAtual=novoProtocolo(d.prefixo);
   const proto=est.protoAtual;
-  const pacote=montaPacote(proto,id,quando);
-  const url=FLUXOS[est.mod];
-  let rascunho=false;
-  if(url){
-    try{
-      const ctl=new AbortController();
-      // o fluxo só responde 200 depois de gravar o apontamento na lista; qualquer outra resposta é falha
-      const tempo=setTimeout(()=>ctl.abort(),60000);
-      const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pacote),signal:ctl.signal});
-      clearTimeout(tempo);
-      if(r.status!==200)throw new Error('HTTP '+r.status);
-    }catch(e){
-      // nova tentativa ganha protocolo novo: as fotos do protocolo anterior podem já estar salvas e bloqueariam a regravação
-      est.protoAtual=null;
-      btn.disabled=false;btn.textContent='Tentar enviar novamente';
-      $('erro3').textContent='O apontamento não foi registrado. Confira a conexão e toque em "Tentar enviar novamente". Os dados continuam preenchidos.';
-      $('erro3').style.display='block';
-      return;
+  const pacote=montaPacote(proto,id,agora);
+  const quando=pacote.registradoEm,local=enderecoCompleto(),url=FLUXOS[mod];
+  est.enviando=true;travaVoltar(true);
+  $('btnEnviar').disabled=true;$('btnEnviarTxt').textContent='Enviando…';
+  let situacao;
+  try{
+    if(!url){
+      situacao='demo';
+      console.log('DEMONSTRAÇÃO: pacote que seria enviado ao Power Automate:',pacote);
+      await esperaMs(600);
+    }else{
+      let status=null;
+      if(navigator.onLine!==false){try{status=await postaFluxo(url,pacote,progressoBtn);}catch(e){status=null;}}
+      if(aceitou(status))situacao='ok';
+      else if(recusou(status)){
+        resetBtnEnvio('Tentar enviar novamente');
+        mostraErro3('O sistema recusou o apontamento (código '+status+'). Toque em "Tentar enviar novamente". Se repetir, passe o protocolo '+proto+' ao gestor. Os dados continuam preenchidos.');
+        return;
+      }else{
+        try{
+          await DB.putSeguro('fila',proto,{pacote,mod,tentativas:0,criado:Date.now(),proxima:Date.now()+60000});
+          situacao='fila';
+          if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+        }catch(e){
+          resetBtnEnvio('Tentar enviar novamente');
+          mostraErro3('Sem sinal e sem espaço no celular para guardar o apontamento. Não feche o app: libere espaço ou toque de novo quando tiver sinal.');
+          return;
+        }
+      }
     }
-  }else{
-    rascunho=true;
-    console.log('RASCUNHO: pacote que seria enviado ao Power Automate:',pacote);
-    await esperaMs(600);
-  }
-  btn.disabled=false;btn.textContent='Enviar apontamento';
-  est.ultimo={proto,mod:est.mod,hidroNum:pacote.hidrometroNumero||''};
-  $('protoTxt').textContent=proto;
+  }finally{est.enviando=false;travaVoltar(false);}
+  resetBtnEnvio();
+  // suspeita de fraude: o endereço não fica guardado na lista do aparelho
+  addMeu({p:proto,m:mod,q:quando,l:mod==='fraude'?'':local,s:situacao});
+  mostraRecibo(pacote,situacao,id,quando,mod,resp,local);
+  if(situacao==='fila')agendaFila(60000);
+}
+function mostraRecibo(pacote,situacao,id,quando,mod,resp,local){
+  const d=MOD[mod];
+  est.ultimo={proto:pacote.protocolo,mod,hidroNum:pacote.hidrometroNumero||''};
+  apagaRascunho();
+  $('protoTxt').textContent=pacote.protocolo;
   const nf=pacote.fotos.length;
-  const linhas=[['Apontamento',d.nome]].concat(d.recibo(est.resp,pacote),[
-    ['Local',est.endereco||(est.lat.toFixed(5)+', '+est.lon.toFixed(5))],
+  const linhas=[['Apontamento',d.nome]].concat(d.recibo(resp,pacote),[
+    ['Local',local],
     ['UN',pacote.un],
-    ['Enviado para',GESTOR],
-    ['Fotos',nf+' foto'+(nf>1?'s':'')+' com data e hora'],
+    ['Vai para',GESTOR],
+    ['Fotos',nf+' foto'+(nf>1?'s':'')+' com data, hora e posição'],
     ['Registrado em',quando],
     ['Por',id.nome+' · '+id.unidade]]);
   if(est.vinculo)linhas.push(['Mesmo imóvel de',est.vinculo]);
   $('reciboDet').innerHTML=linhas.map(l=>'<div><span>'+esc(l[0])+'</span><b>'+esc(l[1])+'</b></div>').join('');
-  const st=$('statusEnvio');
-  if(rascunho){
-    st.textContent='🧪 Demonstração: nada foi gravado nem enviado';
-    st.classList.add('rascunho');
+  const st=$('statusEnvio'),ic=$('reciboIcone');
+  const icone=(e,t)=>'<span aria-hidden="true">'+e+'</span> <span>'+esc(t)+'</span>';
+  st.classList.toggle('rascunho',situacao!=='ok');
+  ic.classList.toggle('espera',situacao==='fila');ic.textContent=situacao==='fila'?'⏳':'✓';
+  if(situacao==='demo'){
+    $('reciboTitulo').innerHTML='Simulação <span class="junto">concluída</span>';
+    st.innerHTML=icone('🧪','Demonstração: nada foi gravado nem enviado');
     $('reciboMsg').textContent='Versão de demonstração para avaliação. Na versão final, o apontamento é gravado e o gestor recebe o aviso. Protocolo de exemplo:';
+  }else if(situacao==='fila'){
+    $('reciboTitulo').innerHTML='Guardado <span class="junto">no aparelho</span>';
+    st.innerHTML=icone('⏳','Sem sinal agora. Ele sai sozinho quando o sinal voltar, com o app aberto. Se fechar o app, abra de novo quando tiver sinal.');
+    $('reciboMsg').textContent='Seu apontamento está salvo neste celular. O protocolo não muda:';
   }else{
-    st.textContent='📬 Aviso enviado por e-mail ao gestor';
-    st.classList.remove('rascunho');
-    $('reciboMsg').textContent='O apontamento foi gravado e o gestor '+GESTOR+' recebeu o aviso. Guarde o número do protocolo:';
+    $('reciboTitulo').innerHTML='Apontamento <span class="junto">registrado</span>';
+    st.innerHTML=icone('📬','Gravado. O gestor recebe o aviso por e-mail.');
+    $('reciboMsg').textContent='Guarde o número do protocolo:';
   }
-  $('miniMods').innerHTML=ORDEM.filter(m=>m!==est.mod).map(m=>cartaoModulo(m,true)).join('');
+  $('miniMods').innerHTML=ORDEM.filter(m=>m!==mod).map(m=>cartaoModulo(m,true)).join('');
+  $('btnCompartilha').textContent='Copiar ou enviar o protocolo';
   irPara(4);
+  anuncia(situacao==='fila'?'Apontamento guardado no aparelho, protocolo '+pacote.protocolo:(situacao==='demo'?'Simulação concluída':'Apontamento registrado, protocolo '+pacote.protocolo));
 }
+async function compartilhaProto(){
+  const p=$('protoTxt').textContent;
+  try{if(navigator.share){await navigator.share({text:'Protocolo do Cadastro Inteligente: '+p});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{
+    await navigator.clipboard.writeText(p);
+    $('btnCompartilha').textContent='Protocolo copiado';anuncia('Protocolo copiado');
+  }catch(e){$('btnCompartilha').textContent='Anote: '+p;}
+}
+
+/* ========== fila: envia sozinho quando o sinal voltar ==========
+   Nunca troca o protocolo. Falta de sinal ou sistema fora do ar: espera 1, 5, 15 e 60 minutos e segue
+   tentando de hora em hora, sem desistir. Recusa de verdade (4xx) três vezes: para e pede ação da pessoa. */
+const ESPERAS=[60e3,5*60e3,15*60e3,60*60e3];
+let filaRodando=false,filaTimer=null;
+function agendaFila(ms){clearTimeout(filaTimer);filaTimer=setTimeout(()=>processaFila(false),Math.max(5000,ms||60000));}
+async function atualizaFilaAviso(){
+  const itens=await DB.todos('fila');
+  const pend=itens.filter(i=>!i.erro).length,err=itens.filter(i=>i.erro).length;
+  $('filaAviso').classList.toggle('oculta',!pend);
+  if(pend)$('filaTit').textContent=pend===1?'1 apontamento aguardando sinal':pend+' apontamentos aguardando sinal';
+  $('erroAviso').classList.toggle('oculta',!err);
+  if(err)$('erroTit').textContent=err===1?'1 apontamento não foi aceito':err+' apontamentos não foram aceitos';
+}
+/* um processador por vez, mesmo com o app aberto em duas abas ou instalado e no navegador ao mesmo tempo */
+async function comTrava(fn){
+  if(navigator.locks&&navigator.locks.request)return navigator.locks.request('ci-fila',{ifAvailable:true},lk=>lk?fn():null);
+  if(filaRodando)return null;
+  filaRodando=true;try{return await fn();}finally{filaRodando=false;}
+}
+async function processaFila(manual){
+  const r=await comTrava(async()=>{
+    let restam=0,enviados=0,proxima=Infinity;
+    const itens=(await DB.todos('fila')).filter(i=>!i.erro);
+    for(const it of itens){
+      const p=it.pacote,url=FLUXOS[it.mod];
+      if(!url)continue; // módulo desligado: o item fica guardado até o fluxo voltar
+      if(!manual&&it.proxima&&Date.now()<it.proxima){restam++;proxima=Math.min(proxima,it.proxima);continue;}
+      if(!(await temInternet())){restam++;proxima=Math.min(proxima,Date.now()+60e3);continue;}
+      // endereço que ficou em branco por falta de sinal é completado agora
+      if(!p.local){const g=await geoReversa(p.lat,p.lon);if(g){p.local=limpa((g.rua?g.rua+', ':'')+(g.bairro?g.bairro+', ':'')+(g.municipio||''),250);p.municipio=limpa(g.municipio,100);if(p.un==='A CONFIRMAR'&&MUN_UN[g.municipio]){p.un=MUN_UN[g.municipio];p.unFonte='município';}}}
+      let status=null;
+      try{status=await postaFluxo(url,p);}catch(e){status=null;}
+      if(aceitou(status)){
+        await DB.del('fila',p.protocolo);
+        marcaMeu(p.protocolo,it.mod==='fraude'?{s:'ok'}:{s:'ok',l:p.local+(p.numeroImovel?' · nº '+p.numeroImovel:'')});
+        enviados++;
+      }else if(recusou(status)){
+        it.recusas=(it.recusas||0)+1;it.codigo=status;
+        if(it.recusas>=3){it.erro=true;marcaMeu(p.protocolo,{s:'erro'});}
+        else{it.proxima=Date.now()+5*60e3;restam++;proxima=Math.min(proxima,it.proxima);}
+        await DB.put('fila',p.protocolo,it);
+      }else{
+        it.tentativas=(it.tentativas||0)+1;
+        it.proxima=Date.now()+ESPERAS[Math.min(it.tentativas-1,ESPERAS.length-1)];
+        restam++;proxima=Math.min(proxima,it.proxima);
+        await DB.put('fila',p.protocolo,it);
+      }
+    }
+    return {restam,enviados,proxima};
+  });
+  await atualizaFilaAviso();
+  if(est.tela===5)abreMeus();
+  if(r&&r.restam)agendaFila(r.proxima-Date.now());
+  return r;
+}
+async function enviarFilaAgora(){
+  const b=$('btnFilaAgora');b.disabled=true;b.textContent='Tentando…';
+  const r=await processaFila(true);
+  b.disabled=false;b.textContent='Enviar agora';
+  const msg=!r?'Já está enviando, aguarde.':(r.restam?'Ainda sem sinal. O app tenta de novo sozinho.':'');
+  if(msg){$('filaTxt').textContent=msg;anuncia(msg);setTimeout(()=>{$('filaTxt').textContent='Saem sozinhos quando houver sinal, com o app aberto.';},7000);}
+  else if(r.enviados)anuncia(r.enviados===1?'Apontamento enviado':r.enviados+' apontamentos enviados');
+}
+/* item recusado: volta para a fila, com o mesmo protocolo, e tenta já */
+async function reenviarErros(proto){
+  for(const it of await DB.todos('fila')){
+    if(!it.erro||(proto&&it.pacote.protocolo!==proto))continue;
+    Object.assign(it,{erro:false,recusas:0,tentativas:0,proxima:0});
+    await DB.put('fila',it.pacote.protocolo,it);
+    marcaMeu(it.pacote.protocolo,{s:'fila'});
+  }
+  const r=await processaFila(true);
+  const ainda=(await DB.todos('fila')).some(i=>i.erro);
+  anuncia(r&&r.enviados?'Enviado':(ainda?'Ainda recusado. Passe o protocolo ao gestor.':'Na fila, tentando de novo'));
+}
+window.addEventListener('online',()=>processaFila(true));
+setTimeout(()=>processaFila(false),3000);
+
 /* outro achado no mesmo imóvel: mantém local, endereço, UN e identificação */
 function mesmoImovel(m){
   if(!est.vinculo)est.vinculo=est.ultimo&&est.ultimo.proto;
@@ -854,10 +1392,17 @@ function mesmoImovel(m){
 }
 function reiniciar(){
   est.vinculo=null;est.ultimo=null;est.gpsPedido=false;est.gpsOk=false;est.fixManual=false;
-  est.endereco='';est.municipio='';est.un=null;est.gpsLat=null;est.gpsLon=null;
+  est.endereco='';est.municipio='';est.un=null;est.gpsLat=null;est.gpsLon=null;est.gpsPrec=null;
+  $('numImovel').value='';$('complemento').value='';est.semNum=false;atualizaSemNum();
   atualizaEndereco('Localizando você no mapa…');atualizaDestino();
   voltarInicio();
 }
+
+/* funciona sem internet depois da primeira visita */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+atualizaInicio();
 </script>
 </body>
 </html>
